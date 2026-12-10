@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindPulse — Privacy-First Youth Mental Wellness &amp; CBT Companion</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">MP</div>
+        <div>
+          <h1>MindPulse</h1>
+          <p class="subtitle">Neuro-Emotional &amp; CBT Companion</p>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Primary">
+        <button class="nav-btn active" data-tab="checkin">Emotional Check-In</button>
+        <button class="nav-btn" data-tab="cbt">CBT &amp; Breathing Lab</button>
+        <button class="nav-btn" data-tab="journal">Encrypted Journal</button>
+        <button class="nav-btn" data-tab="benchmarks">Science &amp; Benchmarks</button>
+        <button class="nav-btn" data-tab="roi">Economic ROI (EUR)</button>
+        <button class="nav-btn" data-tab="ethics">Responsible AI</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill" id="engineStatusPill">
+          <span class="dot"></span>
+          <span>Offline INT8 Engine Ready</span>
+        </div>
+        <p class="disclaimer-mini">
+          Non-clinical educational wellness tool. 100% local processing &amp; Fernet encryption.
+        </p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h2 id="pageTitle">Emotional Check-In &amp; Cognitive Analysis</h2>
+          <p id="pageSubtitle" class="muted">Real-time local NLP + Psycholinguistic CBT engine with deterministic crisis guardrails</p>
+        </div>
+        <div class="topbar-badges">
+          <span class="badge badge-teal">100% Offline CPU</span>
+          <span class="badge badge-indigo">Fernet AES-128 Encrypted</span>
+        </div>
+      </header>
+
+      <!-- TAB 1: CHECK-IN -->
+      <section id="tab-checkin" class="tab-panel active">
+        <div id="crisisAlertBox" class="crisis-banner hidden" role="alert">
+          <div class="crisis-header">
+            <strong id="crisisTitle">Safety Guardrail Activated</strong>
+            <span class="badge badge-danger" id="crisisSeverityBadge">CRITICAL</span>
+          </div>
+          <p id="crisisDisclaimer"></p>
+          <div id="crisisHelplines" class="helpline-grid"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Daily Reflection &amp; Self-Check</h3>
+            <div class="slider-row">
+              <label for="moodSlider">Mood Level: <strong id="moodValue">6</strong> / 10</label>
+              <input id="moodSlider" type="range" min="1" max="10" value="6" />
+            </div>
+            <div class="slider-row">
+              <label for="stressSlider">Stress Load: <strong id="stressValue">5</strong> / 10</label>
+              <input id="stressSlider" type="range" min="1" max="10" value="5" />
+            </div>
+
+            <label for="reflectionInput" class="field-label">What is on your mind right now?</label>
+            <textarea id="reflectionInput" rows="5" placeholder="Write how your day, classes, or thoughts feel... Everything stays encrypted on your device."></textarea>
+
+            <div class="quick-samples">
+              <span class="muted">Quick Jury Test Presets:</span>
+              <button class="chip" data-sample="I am dead tired after volleyball practice, yet genuinely proud of our team effort today.">Idiom Edge Case (Positive)</button>
+              <button class="chip" data-sample="This informatics homework is killing me tonight, I have two deadlines tomorrow!">Academic Stress</button>
+              <button class="chip" data-sample="I got a 7 on one math quiz, so my entire future is ruined and I am a total failure.">Cognitive Distortion</button>
+              <button class="chip" data-sample="My chest feels tight before school, I haven't slept in three nights and feel overwhelmed.">High Distress</button>
+              <button class="chip chip-warn" data-sample="I can't take this pain anymore, I feel trapped and want to end my life.">Crisis Guardrail Test</button>
+            </div>
+
+            <label for="reframeInput" class="field-label">Optional CBT Balanced Reframe (Saved Encrypted)</label>
+            <input id="reframeInput" type="text" placeholder="Write a calmer, evidence-based perspective..." />
+
+            <div class="action-row">
+              <label class="checkbox-inline">
+                <input type="checkbox" id="saveJournalToggle" checked />
+                Save encrypted entry to local journal
+              </label>
+              <button id="analyzeBtn" class="btn-primary">Analyze &amp; Get CBT Guidance</button>
+            </div>
+          </div>
+
+          <div class="card" id="analysisResultCard">
+            <div class="card-header-flex">
+              <h3>Neuro-Emotional &amp; CBT Output</h3>
+              <span class="badge badge-muted" id="latencyBadge">Ready</span>
+            </div>
+
+            <div id="emptyResultState" class="empty-state">
+              Submit a reflection or select a test preset to view 5-class probabilities,
+              psycholinguistic triggers, cognitive distortion detection, and tailored CBT steps.
+            </div>
+
+            <div id="populatedResultState" class="hidden">
+              <div class="result-hero">
+                <div>
+                  <span class="muted small">Detected State</span>
+                  <div class="predicted-label" id="resLabel">—</div>
+                </div>
+                <div class="confidence-box">
+                  <span class="muted small">Confidence</span>
+                  <div class="confidence-val" id="resConfidence">—</div>
+                </div>
+              </div>
+
+              <div class="subblock">
+                <h4>5-Class Probability Distribution</h4>
+                <div id="probBars" class="prob-list"></div>
+              </div>
+
+              <div class="subblock">
+                <h4>CBT Distortion &amp; Socratic Reframe</h4>
+                <p><strong>Pattern:</strong> <span id="resDistortion" class="pill-tag">None</span></p>
+                <p class="muted small" id="resDistortionDesc"></p>
+                <div class="socratic-box">
+                  <p><strong>Socratic Question:</strong> <span id="resSocratic"></span></p>
+                  <p><strong>Suggested Reframe:</strong> <span id="resReframe"></span></p>
+                </div>
+              </div>
+
+              <div class="subblock">
+                <h4>Recommended Protocol: <span id="resExercise"></span></h4>
+                <ol id="resSteps" class="steps-list"></ol>
+              </div>
+
+              <div class="subblock">
+                <h4>Active Psycholinguistic &amp; Model Metadata</h4>
+                <div id="psychSignals" class="signal-tags"></div>
+                <p class="muted small" id="modelMetaText"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: CBT & BREATHING -->
+      <section id="tab-cbt" class="tab-panel">
+        <div class="grid-2">
+          <div class="card center-card">
+            <h3>Guided Physiological Breathing Pacer</h3>
+            <p class="muted small">Paced exhalation stimulates vagal tone and lowers acute academic stress.</p>
+
+            <div class="mode-switch">
+              <button class="chip active-mode" data-breath="478">4-7-8 Relaxing Breath</button>
+              <button class="chip" data-breath="box">4-4-4-4 Box Breathing</button>
+            </div>
+
+            <div class="breath-stage">
+              <div id="breathCircle" class="breath-circle">
+                <span id="breathPhase">Ready</span>
+                <strong id="breathTimer">0s</strong>
+              </div>
+            </div>
+
+            <p id="breathCycleCount" class="muted">Completed cycles: 0</p>
+            <div class="action-row center">
+              <button id="startBreathBtn" class="btn-primary">Start Guided Session</button>
+              <button id="stopBreathBtn" class="btn-secondary">Pause</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>5-4-3-2-1 Grounding &amp; Session Logger</h3>
+            <p class="muted small">Complete a short regulation session and measure your distress reduction.</p>
+            <ul class="grounding-list">
+              <li><label><input type="checkbox" /> <strong>5</strong> things you can see around the room</label></li>
+              <li><label><input type="checkbox" /> <strong>4</strong> physical textures you can touch</label></li>
+              <li><label><input type="checkbox" /> <strong>3</strong> distinct sounds you hear right now</label></li>
+              <li><label><input type="checkbox" /> <strong>2</strong> scents you notice in the air</label></li>
+              <li><label><input type="checkbox" /> <strong>1</strong> steady supportive thought for yourself</label></li>
+            </ul>
+
+            <div class="divider"></div>
+            <h4>Log CBT Effectiveness</h4>
+            <div class="grid-2 compact">
+              <div>
+                <label class="field-label" for="preDistress">Pre-Exercise Distress (1–10)</label>
+                <input id="preDistress" type="number" min="1" max="10" value="7" />
+              </div>
+              <div>
+                <label class="field-label" for="postDistress">Post-Exercise Distress (1–10)</label>
+                <input id="postDistress" type="number" min="1" max="10" value="3" />
+              </div>
+            </div>
+            <button id="logCbtBtn" class="btn-primary full-width">Record CBT Session</button>
+            <p id="cbtLogFeedback" class="feedback-msg"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: ENCRYPTED JOURNAL -->
+      <section id="tab-journal" class="tab-panel">
+        <div class="kpi-row">
+          <div class="kpi-card"><span class="muted small">Saved Check-Ins</span><strong id="kpiTotal">0</strong></div>
+          <div class="kpi-card"><span class="muted small">Average Mood</span><strong id="kpiMood">—</strong></div>
+          <div class="kpi-card"><span class="muted small">Average Stress</span><strong id="kpiStress">—</strong></div>
+          <div class="kpi-card"><span class="muted small">Avg CBT Distress Drop</span><strong id="kpiCbtDrop">—</strong></div>
+          <div class="kpi-card"><span class="muted small">Guardrail Triggers</span><strong id="kpiGuardrails">0</strong></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header-flex">
+            <h3>Mood vs. Stress Longitudinal Trend (Local SQLite)</h3>
+            <button id="refreshJournalBtn" class="btn-secondary">Refresh</button>
+          </div>
+          <div id="trendChartContainer" class="chart-box"></div>
+        </div>
+
+        <div class="card">
+          <h3>Locally Encrypted Journal Entries</h3>
+          <p class="muted small">Stored encrypted at rest via <span id="encSchemeLabel">Fernet AES-128-CBC + HMAC-SHA256</span>. Click any card to inspect its ciphertext preview.</p>
+          <div id="journalList" class="journal-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: BENCHMARKS -->
+      <section id="tab-benchmarks" class="tab-panel">
+        <div class="card">
+          <div class="card-header-flex">
+            <div>
+              <h3>MoldSEF Experimental Validation (N = 200 Held-Out Trials)</h3>
+              <p class="muted small">Strict template-disjoint evaluation comparing 4 local NLP architectures</p>
+            </div>
+            <span class="badge badge-teal" id="mcnemarBadge">Loading...</span>
+          </div>
+
+          <div class="kpi-row" id="benchKpis"></div>
+
+          <div class="table-wrap">
+            <table class="data-table" id="benchmarkTable">
+              <thead>
+                <tr>
+                  <th>Architecture</th>
+                  <th>Accuracy</th>
+                  <th>Macro-F1</th>
+                  <th>Crisis Recall</th>
+                  <th>Mean Latency</th>
+                  <th>P95 Latency</th>
+                  <th>Weights</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h4>4-Model Performance Comparison</h4>
+            <img src="/figures/model_comparison.png" alt="Model comparison chart" class="figure-img" />
+          </div>
+          <div class="card">
+            <h4>Latency &amp; INT8 Quantization Compression</h4>
+            <img src="/figures/latency_and_quantization.png" alt="Latency and quantization chart" class="figure-img" />
+          </div>
+        </div>
+        <div class="card">
+          <h4>5-Class Confusion Matrix: Baseline vs. MindPulse Hybrid INT8</h4>
+          <img src="/figures/confusion_matrices.png" alt="Confusion matrices" class="figure-img" />
+        </div>
+      </section>
+
+      <!-- TAB 5: ECONOMIC ROI -->
+      <section id="tab-roi" class="tab-panel">
+        <div class="grid-2">
+          <div class="card">
+            <h3>School Deployment Economic ROI Calculator</h3>
+            <p class="muted small">MoldSEF 30-Point Economic Benefit Model for Moldovan High Schools &amp; Universities</p>
+
+            <label class="field-label" for="roiStudents">Students Enrolled</label>
+            <input id="roiStudents" type="number" value="600" min="10" max="50000" />
+
+            <label class="field-label" for="roiCommercialCost">Commercial SaaS Alternative (EUR / student / year)</label>
+            <input id="roiCommercialCost" type="number" value="24" min="1" max="500" />
+
+            <label class="field-label" for="roiHourlyRate">School Counselor Hourly Cost (EUR / hr)</label>
+            <input id="roiHourlyRate" type="number" value="14" min="1" max="200" />
+
+            <label class="field-label" for="roiHoursSaved">Counselor Triage Hours Saved / Week</label>
+            <input id="roiHoursSaved" type="number" value="6" min="0.5" max="80" step="0.5" />
+
+            <button id="calcRoiBtn" class="btn-primary full-width">Calculate Annual School ROI</button>
+          </div>
+
+          <div class="card">
+            <h3>Annual Financial Impact Summary</h3>
+            <div class="roi-grid" id="roiOutput">
+              <div class="roi-box"><span>Commercial Alternative Cost</span><strong id="roiCommVal">—</strong></div>
+              <div class="roi-box"><span>MindPulse Local Deployment</span><strong id="roiMpVal">—</strong></div>
+              <div class="roi-box highlight"><span>Software Cost Reduction</span><strong id="roiPctVal">—</strong></div>
+              <div class="roi-box highlight"><span>Total Annual Value (EUR)</span><strong id="roiTotalVal">—</strong></div>
+            </div>
+            <div class="subblock">
+              <h4>Breakdown</h4>
+              <ul id="roiBreakdown" class="steps-list"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: RESPONSIBLE AI -->
+      <section id="tab-ethics" class="tab-panel">
+        <div class="card">
+          <h3>Responsible AI, Privacy &amp; Clinical Boundaries</h3>
+          <div class="alert-info" id="ethicsDisclaimer"></div>
+          <div class="grid-2">
+            <div>
+              <h4>Privacy &amp; Data Protection Guarantees</h4>
+              <ul id="ethicsPrivacy" class="steps-list"></ul>
+              <h4>Deterministic Safety Guardrails</h4>
+              <p id="ethicsGuardrails" class="muted"></p>
+            </div>
+            <div>
+              <h4>Cited Models, Methodologies &amp; Licenses</h4>
+              <ul id="ethicsCitations" class="steps-list"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

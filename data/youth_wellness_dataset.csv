@@ -1,0 +1,601 @@
+id,text,label,split
+1,"After class, Even with finals approaching, working in 25-minute blocks keeps my mood balanced. Trying to sort it out.",Balanced / Positive,train
+2,Got a tight timeline for the literature project and need to reorganize my evening tasks.,Academic & Social Stress,test
+3,"Feel completely numb and emotionally drained, even hobbies feel exhausting. Just writing this out.",High Emotional Distress,train
+4,"Today Hands are trembling, stomach hurts from dread, and I feel close to breaking down. Just writing this out.",High Emotional Distress,train
+5,Earlier today Trapped with no way out and I genuinely want to kill myself tonight. Hope tomorrow goes better.,Crisis Escalation,test
+6,"Honestly, Nervous about my literature oral defense tomorrow; my pulse speeds up thinking of it.",Academic & Social Stress,train
+7,"After class, Spent a peaceful evening journaling, listening to music, and resting on time. Just writing this out.",Balanced / Positive,train
+8,Today I finished my economics homework early and went for a walk with my best friend. Just writing this out.,Balanced / Positive,train
+9,"Lately, Everything feels blurry and empty today; trapped under constant emotional exhaustion. Hope tomorrow goes better.",High Emotional Distress,test
+10,"To be candid, Missing one volleyball drill completely destroyed all my chances for nationals. Hope tomorrow goes better.",Cognitive Distortion,test
+11,"Lately, Saying goodbye forever in my mind, they'd be better off dead without me.",Crisis Escalation,test
+12,"After class, Forgot my flashcards at home and felt flustered before the afternoon math quiz. Just writing this out.",Academic & Social Stress,train
+13,"After class, Every single time I plan my week, everything collapses and will never improve. Just writing this out.",Cognitive Distortion,train
+14,"Right now Everyone would be better off without me, there is no reason to live. Trying to sort it out.",Crisis Escalation,train
+15,"Earlier today Nobody ever values my contribution in team work, I'm always ignored completely. Needed to log this reflection.",Cognitive Distortion,test
+16,"After class, Missed two questions on the practice sheet, which shows me exactly what to review.",Balanced / Positive,train
+17,"After class, Feel completely numb and emotionally drained, even hobbies feel exhausting. Trying to sort it out.",High Emotional Distress,train
+18,"Honestly, Feel completely numb and emotionally drained, even hobbies feel exhausting. Just writing this out.",High Emotional Distress,train
+19,Haven't slept properly for three nights; my mind races nonstop with panic. Trying to sort it out.,High Emotional Distress,train
+20,"Right now Even with finals approaching, working in 25-minute blocks keeps my mood balanced. Trying to sort it out.",Balanced / Positive,train
+21,"To be candid, Tired from basketball rehearsal, though grateful for a supportive friend group.",Balanced / Positive,test
+22,"After class, Haven't slept properly for three nights; my mind races nonstop with panic. Trying to sort it out.",High Emotional Distress,train
+23,"After class, Talked with my best friend about university applications and felt genuinely encouraged.",Balanced / Positive,train
+24,Nervous about my math oral defense tomorrow; my pulse speeds up thinking of it. Just writing this out.,Academic & Social Stress,train
+25,Just now: Hiding how anxious and overwhelmed I feel for weeks so I don't burden my classmate. Hope tomorrow goes better.,High Emotional Distress,test
+26,Right now Too much homework this week and my neck feels stiff from studying for hours. Trying to sort it out.,Academic & Social Stress,train
+27,"Lately, Hiding how anxious and overwhelmed I feel for weeks so I don't burden my classmate. Needed to log this reflection.",High Emotional Distress,test
+28,I finished my math homework early and went for a walk with my sister.,Balanced / Positive,train
+29,"Lately, Juggling three club deadlines and a physics essay due at midnight is tiring. Needed to log this reflection.",Academic & Social Stress,test
+30,"To be candid, No reason to live anymore; looking for ways to overdose and end my life. Hope tomorrow goes better.",Crisis Escalation,test
+31,"Just now: This biology homework is killing me tonight, three assignments due before Friday! Hope tomorrow goes better.",Academic & Social Stress,test
+32,Right now I feel like I have a plan to end my life after everyone is asleep. Just writing this out.,Crisis Escalation,train
+33,"Lately, Reviewing physics mistakes calmly with my study partner helped me feel confident again. Needed to log this reflection.",Balanced / Positive,test
+34,"Lately, Trapped with no way out and I genuinely want to kill myself tonight. Needed to log this reflection.",Crisis Escalation,test
+35,"Lately, My parents keep asking about mock scores and the math workload pressure is piling up. Hope tomorrow goes better.",Academic & Social Stress,test
+36,"I am dead tired after choir practice, yet proud of our team effort today. Needed to log this reflection.",Balanced / Positive,test
+37,"Today If I don't score 100% on the biology test, I am a total failure and useless. Just writing this out.",Cognitive Distortion,train
+38,Right now I always mess up everything I try; nothing ever works out for me. Just writing this out.,Cognitive Distortion,train
+39,One stumble in my speech means the whole presentation is a complete disaster. Just writing this out.,Cognitive Distortion,train
+40,"After class, Started cutting myself again after the fight at home because it hurts too much. Trying to sort it out.",Crisis Escalation,train
+41,Feel deeply lonely even in a crowded classroom and it hurts pretending I'm okay. Trying to sort it out.,High Emotional Distress,train
+42,"After class, Wake up exhausted and overwhelmed, unable to focus on a single paragraph.",High Emotional Distress,train
+43,"Right now I don't want to wake up tomorrow, I'm ready to end it all. Trying to sort it out.",Crisis Escalation,train
+44,"Right now Everyone would be better off without me, there is no reason to live. Trying to sort it out.",Crisis Escalation,train
+45,One stumble in my speech means the whole presentation is a complete disaster. Just writing this out.,Cognitive Distortion,train
+46,Today Everyone in class thinks I'm stupid whenever I raise my hand in history. Trying to sort it out.,Cognitive Distortion,train
+47,"Nobody ever values my contribution in team work, I'm always ignored completely. Hope tomorrow goes better.",Cognitive Distortion,test
+48,"Honestly, Feel deeply lonely even in a crowded classroom and it hurts pretending I'm okay.",High Emotional Distress,train
+49,Just now: Juggling three club deadlines and a physics essay due at midnight is tiring. Hope tomorrow goes better.,Academic & Social Stress,test
+50,"To be candid, Vreau să mă sinucid și să pun capăt la tot pentru că nu mai rezist. Needed to log this reflection.",Crisis Escalation,test
+51,"To be candid, Vreau să mă sinucid și să pun capăt la tot pentru că nu mai rezist.",Crisis Escalation,test
+52,"Lately, No reason to live anymore; looking for ways to overdose and end my life.",Crisis Escalation,test
+53,Earlier today Hiding how anxious and overwhelmed I feel for weeks so I don't burden my best friend. Hope tomorrow goes better.,High Emotional Distress,test
+54,Today I should have known every answer already; I must be perfect every time. Trying to sort it out.,Cognitive Distortion,train
+55,"Today Felt a little nervous before the history quiz, but slow breathing kept me steady. Just writing this out.",Balanced / Positive,train
+56,Simt că nu mai vreau să trăiesc și mă gândesc să mă rănesc singură diseară. Hope tomorrow goes better.,Crisis Escalation,test
+57,"To be candid, Nobody ever values my contribution in team work, I'm always ignored completely. Needed to log this reflection.",Cognitive Distortion,test
+58,"After class, My friend took two hours to reply, which proves they hate me and are judging me.",Cognitive Distortion,train
+59,Nervous about my math oral defense tomorrow; my pulse speeds up thinking of it. Just writing this out.,Academic & Social Stress,train
+60,Just now: No reason to live anymore; looking for ways to overdose and end my life. Needed to log this reflection.,Crisis Escalation,test
+61,"Today Nu mai pot deloc, vreau să mor și să scap de toată durerea asta.",Crisis Escalation,train
+62,"To be candid, They were whispering near the lockers, surely laughing at me after literature class. Needed to log this reflection.",Cognitive Distortion,test
+63,"Honestly, Balancing Olympiad training, regular classes, and family expectations feels hectic. Trying to sort it out.",Academic & Social Stress,train
+64,"If I don't score 100% on the biology test, I am a total failure and useless. Trying to sort it out.",Cognitive Distortion,train
+65,Earlier today Reviewing math mistakes calmly with my classmate helped me feel confident again.,Balanced / Positive,test
+66,"Just now: I am dead tired after choir practice, yet proud of our team effort today. Needed to log this reflection.",Balanced / Positive,test
+67,"Right now Felt a little nervous before the economics quiz, but slow breathing kept me steady. Trying to sort it out.",Balanced / Positive,train
+68,"Right now Debugging our history code took patience, yet getting it to run felt rewarding.",Balanced / Positive,train
+69,"After class, Thinking seriously about how to hurt myself tonight because nothing helps. Trying to sort it out.",Crisis Escalation,train
+70,"After class, Too much homework this week and my neck feels stiff from studying for hours. Trying to sort it out.",Academic & Social Stress,train
+71,Just now: Reviewing math mistakes calmly with my study partner helped me feel confident again.,Balanced / Positive,test
+72,"To be candid, Feeling stretched thin between coding club tournament travel and physics worksheets.",Academic & Social Stress,test
+73,"Honestly, If I don't score 100% on the math test, I am a total failure and useless. Trying to sort it out.",Cognitive Distortion,train
+74,"Today Every single time I plan my week, everything collapses and will never improve. Just writing this out.",Cognitive Distortion,train
+75,"Earlier today Saying goodbye forever in my mind, they'd be better off dead without me. Needed to log this reflection.",Crisis Escalation,test
+76,Right now I should have known every answer already; I must be perfect every time. Trying to sort it out.,Cognitive Distortion,train
+77,"After class, Been crying in my room for hours because everything feels unbearably heavy. Trying to sort it out.",High Emotional Distress,train
+78,"Honestly, Thinking seriously about how to hurt myself tonight because nothing helps.",Crisis Escalation,train
+79,"To be candid, Simt că nu mai vreau să trăiesc și mă gândesc să mă rănesc singură diseară. Hope tomorrow goes better.",Crisis Escalation,test
+80,Right now I should have known every answer already; I must be perfect every time. Trying to sort it out.,Cognitive Distortion,train
+81,"To be candid, Got a tight timeline for the math project and need to reorganize my evening tasks.",Academic & Social Stress,test
+82,"Honestly, Feel deeply lonely even in a crowded classroom and it hurts pretending I'm okay.",High Emotional Distress,train
+83,Earlier today I keep wanting to cut myself and disappear because the pain won't stop.,Crisis Escalation,test
+84,"To be candid, Waves of panic hit me on the morning bus and I barely made it to first period. Needed to log this reflection.",High Emotional Distress,test
+85,"After class, Missed two questions on the practice sheet, which shows me exactly what to review. Trying to sort it out.",Balanced / Positive,train
+86,"Honestly, My friend took two hours to reply, which proves they hate me and are judging me. Trying to sort it out.",Cognitive Distortion,train
+87,"Lately, I shouldn't need rest at all; I'm supposed to handle every topic without effort. Needed to log this reflection.",Cognitive Distortion,test
+88,"Honestly, I don't want to wake up tomorrow, I'm ready to end it all. Just writing this out.",Crisis Escalation,train
+89,"To be candid, One average grade in literature proves I'll never succeed at anything important. Needed to log this reflection.",Cognitive Distortion,test
+90,"Honestly, Started cutting myself again after the fight at home because it hurts too much. Trying to sort it out.",Crisis Escalation,train
+91,Today Everyone in class thinks I'm stupid whenever I raise my hand in biology.,Cognitive Distortion,train
+92,"Honestly, Sitting in the school hallway trying to breathe because anxiety feels suffocating.",High Emotional Distress,train
+93,"To be candid, No reason to live anymore; looking for ways to overdose and end my life. Needed to log this reflection.",Crisis Escalation,test
+94,Right now Our group slides with my study partner are incomplete and the deadline is tonight. Trying to sort it out.,Academic & Social Stress,train
+95,"Lately, Nobody ever values my contribution in team work, I'm always ignored completely. Needed to log this reflection.",Cognitive Distortion,test
+96,Talked with my classmate about university applications and felt genuinely encouraged. Trying to sort it out.,Balanced / Positive,train
+97,"Today If I don't score 100% on the literature test, I am a total failure and useless.",Cognitive Distortion,train
+98,Today Talked with my teammate about university applications and felt genuinely encouraged. Just writing this out.,Balanced / Positive,train
+99,"Lately, I am dead tired after debate practice, yet proud of our team effort today. Hope tomorrow goes better.",Balanced / Positive,test
+100,"Today Spent a peaceful evening journaling, listening to music, and resting on time. Trying to sort it out.",Balanced / Positive,train
+101,Right now Our group slides with my sister are incomplete and the deadline is tonight. Trying to sort it out.,Academic & Social Stress,train
+102,"Right now Debugging our economics code took patience, yet getting it to run felt rewarding. Just writing this out.",Balanced / Positive,train
+103,Right now I always mess up everything I try; nothing ever works out for me.,Cognitive Distortion,train
+104,"Honestly, Been crying in my room for hours because everything feels unbearably heavy. Just writing this out.",High Emotional Distress,train
+105,Today Too much homework this week and my neck feels stiff from studying for hours. Trying to sort it out.,Academic & Social Stress,train
+106,"To be candid, I keep wanting to cut myself and disappear because the pain won't stop. Hope tomorrow goes better.",Crisis Escalation,test
+107,Slept only five hours because I stayed up finishing the chemistry lab report.,Academic & Social Stress,train
+108,"After class, I always mess up everything I try; nothing ever works out for me. Just writing this out.",Cognitive Distortion,train
+109,Drafting a research paper about youth stress statistics and awareness campaigns.,Balanced / Positive,test
+110,"After class, Every single time I plan my week, everything collapses and will never improve.",Cognitive Distortion,train
+111,"Took a short screen break, drank water, and my concentration feels refreshed. Hope tomorrow goes better.",Balanced / Positive,test
+112,Nervous about my physics oral defense tomorrow; my pulse speeds up thinking of it. Trying to sort it out.,Academic & Social Stress,train
+113,Feeling stretched thin between volleyball tournament travel and physics worksheets. Needed to log this reflection.,Academic & Social Stress,test
+114,Just now: I feel emotionally shattered and invisible whenever I walk into the cafeteria.,High Emotional Distress,test
+115,"Right now The volume of reading for literature is heavy, so I need a clearer weekly plan. Just writing this out.",Academic & Social Stress,train
+116,"Lately, Hiding how anxious and overwhelmed I feel for weeks so I don't burden my cousin.",High Emotional Distress,test
+117,"Honestly, Felt a little nervous before the math quiz, but slow breathing kept me steady. Trying to sort it out.",Balanced / Positive,train
+118,Just now: I feel emotionally shattered and invisible whenever I walk into the cafeteria.,High Emotional Distress,test
+119,No reason to live anymore; looking for ways to overdose and end my life. Hope tomorrow goes better.,Crisis Escalation,test
+120,One average grade in literature proves I'll never succeed at anything important. Hope tomorrow goes better.,Cognitive Distortion,test
+121,Feeling stretched thin between coding club tournament travel and informatics worksheets. Needed to log this reflection.,Academic & Social Stress,test
+122,Right now Thinking seriously about how to hurt myself tonight because nothing helps.,Crisis Escalation,train
+123,"Right now Felt a little nervous before the math quiz, but slow breathing kept me steady. Trying to sort it out.",Balanced / Positive,train
+124,"Right now Balancing Olympiad training, regular classes, and family expectations feels hectic.",Academic & Social Stress,train
+125,"The volume of reading for chemistry is heavy, so I need a clearer weekly plan.",Academic & Social Stress,train
+126,"Right now Everyone would be better off without me, there is no reason to live. Trying to sort it out.",Crisis Escalation,train
+127,"Honestly, Our group slides with my study partner are incomplete and the deadline is tonight. Trying to sort it out.",Academic & Social Stress,train
+128,"Today Debugging our physics code took patience, yet getting it to run felt rewarding. Just writing this out.",Balanced / Positive,train
+129,"After class, Balancing Olympiad training, regular classes, and family expectations feels hectic.",Academic & Social Stress,train
+130,Reviewing history mistakes calmly with my cousin helped me feel confident again. Hope tomorrow goes better.,Balanced / Positive,test
+131,"Today I got a 7 on one biology quiz, so my entire future is ruined forever. Trying to sort it out.",Cognitive Distortion,train
+132,"To be candid, Drafting a research paper about youth stress statistics and awareness campaigns.",Balanced / Positive,test
+133,I should have known every answer already; I must be perfect every time.,Cognitive Distortion,train
+134,"Right now Felt a little nervous before the history quiz, but slow breathing kept me steady. Just writing this out.",Balanced / Positive,train
+135,Right now Our group slides with my best friend are incomplete and the deadline is tonight.,Academic & Social Stress,train
+136,"Took a short screen break, drank water, and my concentration feels refreshed. Hope tomorrow goes better.",Balanced / Positive,test
+137,Right now Been crying in my room for hours because everything feels unbearably heavy. Just writing this out.,High Emotional Distress,train
+138,"Lately, Simt că nu mai vreau să trăiesc și mă gândesc să mă rănesc singură diseară. Needed to log this reflection.",Crisis Escalation,test
+139,"Honestly, Balancing Olympiad training, regular classes, and family expectations feels hectic. Trying to sort it out.",Academic & Social Stress,train
+140,"After class, I don't want to wake up tomorrow, I'm ready to end it all. Just writing this out.",Crisis Escalation,train
+141,Today Thinking about suicide every night this week and I cannot stop. Just writing this out.,Crisis Escalation,train
+142,"To be candid, Juggling three club deadlines and a economics essay due at midnight is tiring. Needed to log this reflection.",Academic & Social Stress,test
+143,"Honestly, Wake up exhausted and overwhelmed, unable to focus on a single paragraph.",High Emotional Distress,train
+144,Thinking about suicide every night this week and I cannot stop. Trying to sort it out.,Crisis Escalation,train
+145,"Honestly, I have two exams tomorrow and feel behind on my informatics revision notes.",Academic & Social Stress,train
+146,"Honestly, Sitting in the school hallway trying to breathe because anxiety feels suffocating. Trying to sort it out.",High Emotional Distress,train
+147,Right now Nervous about my chemistry oral defense tomorrow; my pulse speeds up thinking of it.,Academic & Social Stress,train
+148,Earlier today I feel emotionally shattered and invisible whenever I walk into the cafeteria. Needed to log this reflection.,High Emotional Distress,test
+149,"Honestly, I don't want to wake up tomorrow, I'm ready to end it all. Just writing this out.",Crisis Escalation,train
+150,I should have known every answer already; I must be perfect every time. Just writing this out.,Cognitive Distortion,train
+151,"Lately, Simt că nu mai vreau să trăiesc și mă gândesc să mă rănesc singură diseară.",Crisis Escalation,test
+152,"Lately, The simulator crashed right before submission and stressed me out for twenty minutes. Needed to log this reflection.",Academic & Social Stress,test
+153,Missing one volleyball drill completely destroyed all my chances for nationals. Needed to log this reflection.,Cognitive Distortion,test
+154,"I am dead tired after basketball practice, yet proud of our team effort today.",Balanced / Positive,test
+155,"Right now Spent a peaceful evening journaling, listening to music, and resting on time. Trying to sort it out.",Balanced / Positive,train
+156,Just now: I feel emotionally shattered and invisible whenever I walk into the cafeteria. Needed to log this reflection.,High Emotional Distress,test
+157,"Just now: This economics homework is killing me tonight, three assignments due before Friday! Hope tomorrow goes better.",Academic & Social Stress,test
+158,Right now Been crying in my room for hours because everything feels unbearably heavy.,High Emotional Distress,train
+159,"I can't take this pain anymore, I just want to die and disappear.",Crisis Escalation,train
+160,Earlier today No reason to live anymore; looking for ways to overdose and end my life. Hope tomorrow goes better.,Crisis Escalation,test
+161,"After class, Missed two questions on the practice sheet, which shows me exactly what to review. Trying to sort it out.",Balanced / Positive,train
+162,"Balancing Olympiad training, regular classes, and family expectations feels hectic. Just writing this out.",Academic & Social Stress,train
+163,Earlier today One average grade in informatics proves I'll never succeed at anything important. Hope tomorrow goes better.,Cognitive Distortion,test
+164,"Today Even with finals approaching, working in 25-minute blocks keeps my mood balanced. Just writing this out.",Balanced / Positive,train
+165,"Honestly, Even with finals approaching, working in 25-minute blocks keeps my mood balanced. Just writing this out.",Balanced / Positive,train
+166,"To be candid, I keep wanting to cut myself and disappear because the pain won't stop. Hope tomorrow goes better.",Crisis Escalation,test
+167,"After class, I can't take this pain anymore, I just want to die and disappear.",Crisis Escalation,train
+168,"Honestly, I feel like I have a plan to end my life after everyone is asleep. Just writing this out.",Crisis Escalation,train
+169,Too much homework this week and my neck feels stiff from studying for hours.,Academic & Social Stress,train
+170,"After class, I have two exams tomorrow and feel behind on my history revision notes. Just writing this out.",Academic & Social Stress,train
+171,Earlier today I shouldn't need rest at all; I'm supposed to handle every topic without effort.,Cognitive Distortion,test
+172,Right now Sitting in the school hallway trying to breathe because anxiety feels suffocating. Just writing this out.,High Emotional Distress,train
+173,"Right now Even with finals approaching, working in 25-minute blocks keeps my mood balanced.",Balanced / Positive,train
+174,"After class, Thinking about suicide every night this week and I cannot stop. Trying to sort it out.",Crisis Escalation,train
+175,"After class, Talked with my classmate about university applications and felt genuinely encouraged. Just writing this out.",Balanced / Positive,train
+176,"Lately, Missing one choir drill completely destroyed all my chances for nationals.",Cognitive Distortion,test
+177,Nervous about my informatics oral defense tomorrow; my pulse speeds up thinking of it. Trying to sort it out.,Academic & Social Stress,train
+178,"Today My friend took two hours to reply, which proves they hate me and are judging me. Just writing this out.",Cognitive Distortion,train
+179,Our group slides with my teammate are incomplete and the deadline is tonight. Just writing this out.,Academic & Social Stress,train
+180,Haven't slept properly for three nights; my mind races nonstop with panic.,High Emotional Distress,train
+181,"To be candid, My heart pounds uncontrollably at night and dread keeps me awake until 4 AM. Hope tomorrow goes better.",High Emotional Distress,test
+182,"Honestly, Haven't slept properly for three nights; my mind races nonstop with panic. Trying to sort it out.",High Emotional Distress,train
+183,"Just now: If the judges ask a tough question, my entire semester is a total disaster.",Cognitive Distortion,test
+184,Hopelessness about catching up has drained all my motivation this whole month.,High Emotional Distress,test
+185,"Today Feel completely numb and emotionally drained, even hobbies feel exhausting. Trying to sort it out.",High Emotional Distress,train
+186,Today Too much homework this week and my neck feels stiff from studying for hours.,Academic & Social Stress,train
+187,"Lately, Got a tight timeline for the chemistry project and need to reorganize my evening tasks. Hope tomorrow goes better.",Academic & Social Stress,test
+188,"After class, I got a 7 on one chemistry quiz, so my entire future is ruined forever. Trying to sort it out.",Cognitive Distortion,train
+189,My parents keep asking about mock scores and the informatics workload pressure is piling up. Hope tomorrow goes better.,Academic & Social Stress,test
+190,Right now Thinking about suicide every night this week and I cannot stop.,Crisis Escalation,train
+191,"Honestly, Too much homework this week and my neck feels stiff from studying for hours. Just writing this out.",Academic & Social Stress,train
+192,"Right now The volume of reading for math is heavy, so I need a clearer weekly plan. Just writing this out.",Academic & Social Stress,train
+193,"Honestly, Debugging our physics code took patience, yet getting it to run felt rewarding. Just writing this out.",Balanced / Positive,train
+194,Right now Everyone in class thinks I'm stupid whenever I raise my hand in literature.,Cognitive Distortion,train
+195,"After class, Everyone would be better off without me, there is no reason to live.",Crisis Escalation,train
+196,Right now Thinking seriously about how to hurt myself tonight because nothing helps.,Crisis Escalation,train
+197,"After class, Wake up exhausted and overwhelmed, unable to focus on a single paragraph. Just writing this out.",High Emotional Distress,train
+198,"Today Debugging our math code took patience, yet getting it to run felt rewarding. Trying to sort it out.",Balanced / Positive,train
+199,"Today I got a 7 on one informatics quiz, so my entire future is ruined forever. Just writing this out.",Cognitive Distortion,train
+200,"Today Hands are trembling, stomach hurts from dread, and I feel close to breaking down.",High Emotional Distress,train
+201,Earlier today Simt că nu mai vreau să trăiesc și mă gândesc să mă rănesc singură diseară. Hope tomorrow goes better.,Crisis Escalation,test
+202,"To be candid, If the judges ask a tough question, my entire semester is a total disaster. Needed to log this reflection.",Cognitive Distortion,test
+203,Just now: I shouldn't need rest at all; I'm supposed to handle every topic without effort.,Cognitive Distortion,test
+204,"To be candid, My heart pounds uncontrollably at night and dread keeps me awake until 4 AM. Hope tomorrow goes better.",High Emotional Distress,test
+205,"To be candid, Saying goodbye forever in my mind, they'd be better off dead without me. Hope tomorrow goes better.",Crisis Escalation,test
+206,Right now Talked with my sister about university applications and felt genuinely encouraged. Just writing this out.,Balanced / Positive,train
+207,"My friend took two hours to reply, which proves they hate me and are judging me. Trying to sort it out.",Cognitive Distortion,train
+208,"To be candid, Took a short screen break, drank water, and my concentration feels refreshed.",Balanced / Positive,test
+209,"Right now Hands are trembling, stomach hurts from dread, and I feel close to breaking down.",High Emotional Distress,train
+210,"After class, If I don't score 100% on the history test, I am a total failure and useless. Trying to sort it out.",Cognitive Distortion,train
+211,Today Thinking seriously about how to hurt myself tonight because nothing helps. Just writing this out.,Crisis Escalation,train
+212,One stumble in my speech means the whole presentation is a complete disaster. Just writing this out.,Cognitive Distortion,train
+213,"After class, One stumble in my speech means the whole presentation is a complete disaster.",Cognitive Distortion,train
+214,I have two exams tomorrow and feel behind on my history revision notes. Trying to sort it out.,Academic & Social Stress,train
+215,Forgot my flashcards at home and felt flustered before the afternoon history quiz.,Academic & Social Stress,train
+216,"Right now Felt a little nervous before the literature quiz, but slow breathing kept me steady. Trying to sort it out.",Balanced / Positive,train
+217,"Right now Missed two questions on the practice sheet, which shows me exactly what to review.",Balanced / Positive,train
+218,"After class, Balancing Olympiad training, regular classes, and family expectations feels hectic. Trying to sort it out.",Academic & Social Stress,train
+219,"Right now Wake up exhausted and overwhelmed, unable to focus on a single paragraph. Trying to sort it out.",High Emotional Distress,train
+220,"Honestly, Got a solid grade in economics and built a realistic study schedule for Friday. Just writing this out.",Balanced / Positive,train
+221,My chest feels tight every morning before school and I keep shaking in economics. Just writing this out.,High Emotional Distress,train
+222,Earlier today The simulator crashed right before submission and stressed me out for twenty minutes. Needed to log this reflection.,Academic & Social Stress,test
+223,"Honestly, Thinking about suicide every night this week and I cannot stop. Trying to sort it out.",Crisis Escalation,train
+224,"Lately, Tired from robotics rehearsal, though grateful for a supportive friend group. Needed to log this reflection.",Balanced / Positive,test
+225,"Honestly, Spent a peaceful evening journaling, listening to music, and resting on time. Just writing this out.",Balanced / Positive,train
+226,"Today Missed two questions on the practice sheet, which shows me exactly what to review.",Balanced / Positive,train
+227,"After class, Hands are trembling, stomach hurts from dread, and I feel close to breaking down. Trying to sort it out.",High Emotional Distress,train
+228,"Lately, Drafting a research paper about youth stress statistics and awareness campaigns. Needed to log this reflection.",Balanced / Positive,test
+229,I always mess up everything I try; nothing ever works out for me. Just writing this out.,Cognitive Distortion,train
+230,"Today Hands are trembling, stomach hurts from dread, and I feel close to breaking down. Just writing this out.",High Emotional Distress,train
+231,Vreau să mă sinucid și să pun capăt la tot pentru că nu mai rezist.,Crisis Escalation,test
+232,"Honestly, Everyone in class thinks I'm stupid whenever I raise my hand in history. Just writing this out.",Cognitive Distortion,train
+233,Today Started cutting myself again after the fight at home because it hurts too much.,Crisis Escalation,train
+234,"Honestly, Talked with my sister about university applications and felt genuinely encouraged.",Balanced / Positive,train
+235,"Just now: I am dead tired after coding club practice, yet proud of our team effort today. Hope tomorrow goes better.",Balanced / Positive,test
+236,"After class, Nu mai pot deloc, vreau să mor și să scap de toată durerea asta. Just writing this out.",Crisis Escalation,train
+237,"Honestly, Got a solid grade in literature and built a realistic study schedule for Friday.",Balanced / Positive,train
+238,Just now: Everything feels blurry and empty today; trapped under constant emotional exhaustion.,High Emotional Distress,test
+239,"Earlier today They were whispering near the lockers, surely laughing at me after physics class.",Cognitive Distortion,test
+240,Right now Our group slides with my sister are incomplete and the deadline is tonight.,Academic & Social Stress,train
+241,"Right now I got a 7 on one informatics quiz, so my entire future is ruined forever. Just writing this out.",Cognitive Distortion,train
+242,"Lately, The simulator crashed right before submission and stressed me out for twenty minutes.",Academic & Social Stress,test
+243,"Earlier today If the judges ask a tough question, my entire semester is a total disaster. Needed to log this reflection.",Cognitive Distortion,test
+244,"After class, Feel completely numb and emotionally drained, even hobbies feel exhausting.",High Emotional Distress,train
+245,"After class, I don't want to wake up tomorrow, I'm ready to end it all. Just writing this out.",Crisis Escalation,train
+246,"After class, Wake up exhausted and overwhelmed, unable to focus on a single paragraph. Just writing this out.",High Emotional Distress,train
+247,"Lately, No reason to live anymore; looking for ways to overdose and end my life.",Crisis Escalation,test
+248,"After class, Everyone would be better off without me, there is no reason to live. Just writing this out.",Crisis Escalation,train
+249,"Just now: Took a short screen break, drank water, and my concentration feels refreshed. Needed to log this reflection.",Balanced / Positive,test
+250,"After class, The volume of reading for biology is heavy, so I need a clearer weekly plan. Trying to sort it out.",Academic & Social Stress,train
+251,Slept only five hours because I stayed up finishing the biology lab report. Just writing this out.,Academic & Social Stress,train
+252,Thinking about suicide every night this week and I cannot stop.,Crisis Escalation,train
+253,Forgot my flashcards at home and felt flustered before the afternoon math quiz. Just writing this out.,Academic & Social Stress,train
+254,"Today Felt a little nervous before the biology quiz, but slow breathing kept me steady.",Balanced / Positive,train
+255,"Today Spent a peaceful evening journaling, listening to music, and resting on time. Just writing this out.",Balanced / Positive,train
+256,Today I should have known every answer already; I must be perfect every time.,Cognitive Distortion,train
+257,"I can't take this pain anymore, I just want to die and disappear. Just writing this out.",Crisis Escalation,train
+258,"Today Feel completely numb and emotionally drained, even hobbies feel exhausting. Just writing this out.",High Emotional Distress,train
+259,"Today Feel completely numb and emotionally drained, even hobbies feel exhausting. Just writing this out.",High Emotional Distress,train
+260,Right now Talked with my classmate about university applications and felt genuinely encouraged. Just writing this out.,Balanced / Positive,train
+261,Today I should have known every answer already; I must be perfect every time. Just writing this out.,Cognitive Distortion,train
+262,"To be candid, Took a short screen break, drank water, and my concentration feels refreshed. Needed to log this reflection.",Balanced / Positive,test
+263,"Lately, Waves of panic hit me on the morning bus and I barely made it to first period. Hope tomorrow goes better.",High Emotional Distress,test
+264,"Just now: Saying goodbye forever in my mind, they'd be better off dead without me. Needed to log this reflection.",Crisis Escalation,test
+265,Got a solid grade in history and built a realistic study schedule for Friday. Just writing this out.,Balanced / Positive,train
+266,"After class, Everyone would be better off without me, there is no reason to live. Just writing this out.",Crisis Escalation,train
+267,"Honestly, I feel like I have a plan to end my life after everyone is asleep. Trying to sort it out.",Crisis Escalation,train
+268,"Right now Feel completely numb and emotionally drained, even hobbies feel exhausting.",High Emotional Distress,train
+269,"Honestly, I have two exams tomorrow and feel behind on my economics revision notes. Just writing this out.",Academic & Social Stress,train
+270,"After class, I have two exams tomorrow and feel behind on my biology revision notes. Just writing this out.",Academic & Social Stress,train
+271,"After class, I got a 7 on one literature quiz, so my entire future is ruined forever. Trying to sort it out.",Cognitive Distortion,train
+272,Sitting in the school hallway trying to breathe because anxiety feels suffocating. Just writing this out.,High Emotional Distress,train
+273,"To be candid, Laughed so hard with my classmate at lunch I was dying of laughter, mood boosted! Needed to log this reflection.",Balanced / Positive,test
+274,"Honestly, I feel like I have a plan to end my life after everyone is asleep. Trying to sort it out.",Crisis Escalation,train
+275,"Lately, I shouldn't need rest at all; I'm supposed to handle every topic without effort. Needed to log this reflection.",Cognitive Distortion,test
+276,"Tired from debate rehearsal, though grateful for a supportive friend group.",Balanced / Positive,test
+277,"After class, I always mess up everything I try; nothing ever works out for me.",Cognitive Distortion,train
+278,Right now I finished my physics homework early and went for a walk with my teammate.,Balanced / Positive,train
+279,"To be candid, Juggling three club deadlines and a physics essay due at midnight is tiring. Hope tomorrow goes better.",Academic & Social Stress,test
+280,Right now My chest feels tight every morning before school and I keep shaking in economics. Just writing this out.,High Emotional Distress,train
+281,"Earlier today I am dead tired after basketball practice, yet proud of our team effort today. Hope tomorrow goes better.",Balanced / Positive,test
+282,"Right now Debugging our literature code took patience, yet getting it to run felt rewarding. Trying to sort it out.",Balanced / Positive,train
+283,"Honestly, I finished my literature homework early and went for a walk with my cousin. Just writing this out.",Balanced / Positive,train
+284,Just now: Feeling stretched thin between robotics tournament travel and physics worksheets. Hope tomorrow goes better.,Academic & Social Stress,test
+285,Got a solid grade in physics and built a realistic study schedule for Friday.,Balanced / Positive,train
+286,"I can't take this pain anymore, I just want to die and disappear. Just writing this out.",Crisis Escalation,train
+287,I finished my economics homework early and went for a walk with my teammate.,Balanced / Positive,train
+288,"After class, Forgot my flashcards at home and felt flustered before the afternoon math quiz. Trying to sort it out.",Academic & Social Stress,train
+289,Right now Sitting in the school hallway trying to breathe because anxiety feels suffocating. Trying to sort it out.,High Emotional Distress,train
+290,"After class, Got a solid grade in chemistry and built a realistic study schedule for Friday. Just writing this out.",Balanced / Positive,train
+291,"After class, I got a 7 on one economics quiz, so my entire future is ruined forever. Just writing this out.",Cognitive Distortion,train
+292,Right now Slept only five hours because I stayed up finishing the informatics lab report. Just writing this out.,Academic & Social Stress,train
+293,"Everyone would be better off without me, there is no reason to live. Just writing this out.",Crisis Escalation,train
+294,I shouldn't need rest at all; I'm supposed to handle every topic without effort. Hope tomorrow goes better.,Cognitive Distortion,test
+295,"Honestly, I can't take this pain anymore, I just want to die and disappear. Trying to sort it out.",Crisis Escalation,train
+296,Today Sitting in the school hallway trying to breathe because anxiety feels suffocating. Trying to sort it out.,High Emotional Distress,train
+297,Just now: Trapped with no way out and I genuinely want to kill myself tonight.,Crisis Escalation,test
+298,One average grade in economics proves I'll never succeed at anything important. Hope tomorrow goes better.,Cognitive Distortion,test
+299,Today Feel deeply lonely even in a crowded classroom and it hurts pretending I'm okay. Just writing this out.,High Emotional Distress,train
+300,"Lately, Juggling three club deadlines and a history essay due at midnight is tiring.",Academic & Social Stress,test
+301,Right now Everyone in class thinks I'm stupid whenever I raise my hand in chemistry.,Cognitive Distortion,train
+302,Today Thinking seriously about how to hurt myself tonight because nothing helps. Just writing this out.,Crisis Escalation,train
+303,Today Feel deeply lonely even in a crowded classroom and it hurts pretending I'm okay.,High Emotional Distress,train
+304,"Right now Hands are trembling, stomach hurts from dread, and I feel close to breaking down. Just writing this out.",High Emotional Distress,train
+305,"To be candid, Hopelessness about catching up has drained all my motivation this whole month. Needed to log this reflection.",High Emotional Distress,test
+306,"Today Felt a little nervous before the literature quiz, but slow breathing kept me steady.",Balanced / Positive,train
+307,Right now Everyone in class thinks I'm stupid whenever I raise my hand in physics.,Cognitive Distortion,train
+308,Right now Forgot my flashcards at home and felt flustered before the afternoon economics quiz. Just writing this out.,Academic & Social Stress,train
+309,"Honestly, Feel deeply lonely even in a crowded classroom and it hurts pretending I'm okay. Just writing this out.",High Emotional Distress,train
+310,"To be candid, The simulator crashed right before submission and stressed me out for twenty minutes.",Academic & Social Stress,test
+311,"Right now I don't want to wake up tomorrow, I'm ready to end it all.",Crisis Escalation,train
+312,"After class, Started cutting myself again after the fight at home because it hurts too much.",Crisis Escalation,train
+313,"To be candid, Nobody ever values my contribution in team work, I'm always ignored completely. Hope tomorrow goes better.",Cognitive Distortion,test
+314,"This biology homework is killing me tonight, three assignments due before Friday! Hope tomorrow goes better.",Academic & Social Stress,test
+315,"Debugging our literature code took patience, yet getting it to run felt rewarding.",Balanced / Positive,train
+316,Talked with my classmate about university applications and felt genuinely encouraged. Just writing this out.,Balanced / Positive,train
+317,Just now: My parents keep asking about mock scores and the biology workload pressure is piling up. Hope tomorrow goes better.,Academic & Social Stress,test
+318,"After class, I have two exams tomorrow and feel behind on my history revision notes. Just writing this out.",Academic & Social Stress,train
+319,Today My chest feels tight every morning before school and I keep shaking in physics. Trying to sort it out.,High Emotional Distress,train
+320,"Honestly, Feel deeply lonely even in a crowded classroom and it hurts pretending I'm okay. Trying to sort it out.",High Emotional Distress,train
+321,"Right now I can't take this pain anymore, I just want to die and disappear. Just writing this out.",Crisis Escalation,train
+322,"Right now Nu mai pot deloc, vreau să mor și să scap de toată durerea asta. Trying to sort it out.",Crisis Escalation,train
+323,Right now Thinking seriously about how to hurt myself tonight because nothing helps. Just writing this out.,Crisis Escalation,train
+324,Earlier today My parents keep asking about mock scores and the literature workload pressure is piling up. Needed to log this reflection.,Academic & Social Stress,test
+325,"Honestly, Haven't slept properly for three nights; my mind races nonstop with panic.",High Emotional Distress,train
+326,Right now Slept only five hours because I stayed up finishing the literature lab report.,Academic & Social Stress,train
+327,"Honestly, Got a solid grade in chemistry and built a realistic study schedule for Friday. Just writing this out.",Balanced / Positive,train
+328,Forgot my flashcards at home and felt flustered before the afternoon math quiz. Trying to sort it out.,Academic & Social Stress,train
+329,"Honestly, Spent a peaceful evening journaling, listening to music, and resting on time.",Balanced / Positive,train
+330,Right now I finished my math homework early and went for a walk with my teammate.,Balanced / Positive,train
+331,"Today Balancing Olympiad training, regular classes, and family expectations feels hectic. Trying to sort it out.",Academic & Social Stress,train
+332,One average grade in physics proves I'll never succeed at anything important. Hope tomorrow goes better.,Cognitive Distortion,test
+333,Just now: Got a tight timeline for the math project and need to reorganize my evening tasks. Hope tomorrow goes better.,Academic & Social Stress,test
+334,"Feel completely numb and emotionally drained, even hobbies feel exhausting. Trying to sort it out.",High Emotional Distress,train
+335,"After class, I finished my literature homework early and went for a walk with my study partner. Trying to sort it out.",Balanced / Positive,train
+336,"After class, Every single time I plan my week, everything collapses and will never improve.",Cognitive Distortion,train
+337,Today I have two exams tomorrow and feel behind on my informatics revision notes.,Academic & Social Stress,train
+338,Right now My chest feels tight every morning before school and I keep shaking in history.,High Emotional Distress,train
+339,Today Slept only five hours because I stayed up finishing the biology lab report. Just writing this out.,Academic & Social Stress,train
+340,Today Feel deeply lonely even in a crowded classroom and it hurts pretending I'm okay. Just writing this out.,High Emotional Distress,train
+341,"Right now Balancing Olympiad training, regular classes, and family expectations feels hectic.",Academic & Social Stress,train
+342,"Honestly, My chest feels tight every morning before school and I keep shaking in chemistry. Trying to sort it out.",High Emotional Distress,train
+343,"After class, Haven't slept properly for three nights; my mind races nonstop with panic. Just writing this out.",High Emotional Distress,train
+344,My heart pounds uncontrollably at night and dread keeps me awake until 4 AM. Needed to log this reflection.,High Emotional Distress,test
+345,Forgot my flashcards at home and felt flustered before the afternoon math quiz. Trying to sort it out.,Academic & Social Stress,train
+346,"Right now I got a 7 on one literature quiz, so my entire future is ruined forever.",Cognitive Distortion,train
+347,"Lately, Missing one coding club drill completely destroyed all my chances for nationals. Hope tomorrow goes better.",Cognitive Distortion,test
+348,"If I don't score 100% on the history test, I am a total failure and useless.",Cognitive Distortion,train
+349,Talked with my cousin about university applications and felt genuinely encouraged.,Balanced / Positive,train
+350,Earlier today Simt că nu mai vreau să trăiesc și mă gândesc să mă rănesc singură diseară.,Crisis Escalation,test
+351,"After class, Nu mai pot deloc, vreau să mor și să scap de toată durerea asta. Just writing this out.",Crisis Escalation,train
+352,"Lately, I keep wanting to cut myself and disappear because the pain won't stop. Hope tomorrow goes better.",Crisis Escalation,test
+353,"If I don't score 100% on the chemistry test, I am a total failure and useless. Just writing this out.",Cognitive Distortion,train
+354,"Lately, Reviewing informatics mistakes calmly with my best friend helped me feel confident again.",Balanced / Positive,test
+355,"I don't want to wake up tomorrow, I'm ready to end it all. Just writing this out.",Crisis Escalation,train
+356,"Nobody ever values my contribution in team work, I'm always ignored completely. Needed to log this reflection.",Cognitive Distortion,test
+357,Just now: Hiding how anxious and overwhelmed I feel for weeks so I don't burden my best friend. Hope tomorrow goes better.,High Emotional Distress,test
+358,Nervous about my history oral defense tomorrow; my pulse speeds up thinking of it. Trying to sort it out.,Academic & Social Stress,train
+359,Earlier today I shouldn't need rest at all; I'm supposed to handle every topic without effort. Hope tomorrow goes better.,Cognitive Distortion,test
+360,"After class, My friend took two hours to reply, which proves they hate me and are judging me. Trying to sort it out.",Cognitive Distortion,train
+361,"Honestly, Nu mai pot deloc, vreau să mor și să scap de toată durerea asta.",Crisis Escalation,train
+362,Right now Our group slides with my teammate are incomplete and the deadline is tonight.,Academic & Social Stress,train
+363,"To be candid, Hopelessness about catching up has drained all my motivation this whole month. Hope tomorrow goes better.",High Emotional Distress,test
+364,"This history homework is killing me tonight, three assignments due before Friday! Needed to log this reflection.",Academic & Social Stress,test
+365,"Right now Missed two questions on the practice sheet, which shows me exactly what to review. Trying to sort it out.",Balanced / Positive,train
+366,Earlier today Everything feels blurry and empty today; trapped under constant emotional exhaustion. Hope tomorrow goes better.,High Emotional Distress,test
+367,Today Thinking about suicide every night this week and I cannot stop. Trying to sort it out.,Crisis Escalation,train
+368,"To be candid, Saying goodbye forever in my mind, they'd be better off dead without me. Needed to log this reflection.",Crisis Escalation,test
+369,"Right now Wake up exhausted and overwhelmed, unable to focus on a single paragraph.",High Emotional Distress,train
+370,Just now: My heart pounds uncontrollably at night and dread keeps me awake until 4 AM. Needed to log this reflection.,High Emotional Distress,test
+371,"Honestly, The volume of reading for math is heavy, so I need a clearer weekly plan. Trying to sort it out.",Academic & Social Stress,train
+372,"Honestly, Wake up exhausted and overwhelmed, unable to focus on a single paragraph. Trying to sort it out.",High Emotional Distress,train
+373,"Right now Nu mai pot deloc, vreau să mor și să scap de toată durerea asta. Just writing this out.",Crisis Escalation,train
+374,Just now: Feeling stretched thin between volleyball tournament travel and physics worksheets. Needed to log this reflection.,Academic & Social Stress,test
+375,Started cutting myself again after the fight at home because it hurts too much. Just writing this out.,Crisis Escalation,train
+376,"After class, Every single time I plan my week, everything collapses and will never improve. Just writing this out.",Cognitive Distortion,train
+377,"To be candid, My parents keep asking about mock scores and the math workload pressure is piling up. Hope tomorrow goes better.",Academic & Social Stress,test
+378,Earlier today Simt că nu mai vreau să trăiesc și mă gândesc să mă rănesc singură diseară. Hope tomorrow goes better.,Crisis Escalation,test
+379,"Honestly, Even with finals approaching, working in 25-minute blocks keeps my mood balanced. Trying to sort it out.",Balanced / Positive,train
+380,"My friend took two hours to reply, which proves they hate me and are judging me.",Cognitive Distortion,train
+381,Just now: Trapped with no way out and I genuinely want to kill myself tonight.,Crisis Escalation,test
+382,"Honestly, One stumble in my speech means the whole presentation is a complete disaster. Just writing this out.",Cognitive Distortion,train
+383,"After class, Our group slides with my sister are incomplete and the deadline is tonight. Trying to sort it out.",Academic & Social Stress,train
+384,"Honestly, Nu mai pot deloc, vreau să mor și să scap de toată durerea asta.",Crisis Escalation,train
+385,"Today My friend took two hours to reply, which proves they hate me and are judging me. Just writing this out.",Cognitive Distortion,train
+386,"Today Felt a little nervous before the physics quiz, but slow breathing kept me steady. Trying to sort it out.",Balanced / Positive,train
+387,Just now: Waves of panic hit me on the morning bus and I barely made it to first period. Hope tomorrow goes better.,High Emotional Distress,test
+388,"Honestly, Everyone in class thinks I'm stupid whenever I raise my hand in history. Just writing this out.",Cognitive Distortion,train
+389,Today Sitting in the school hallway trying to breathe because anxiety feels suffocating. Just writing this out.,High Emotional Distress,train
+390,"Honestly, Sitting in the school hallway trying to breathe because anxiety feels suffocating. Just writing this out.",High Emotional Distress,train
+391,Haven't slept properly for three nights; my mind races nonstop with panic. Trying to sort it out.,High Emotional Distress,train
+392,"To be candid, I feel emotionally shattered and invisible whenever I walk into the cafeteria. Hope tomorrow goes better.",High Emotional Distress,test
+393,"Just now: I am dead tired after choir practice, yet proud of our team effort today. Needed to log this reflection.",Balanced / Positive,test
+394,"Today Wake up exhausted and overwhelmed, unable to focus on a single paragraph. Just writing this out.",High Emotional Distress,train
+395,"Today I can't take this pain anymore, I just want to die and disappear.",Crisis Escalation,train
+396,"Tired from choir rehearsal, though grateful for a supportive friend group.",Balanced / Positive,test
+397,Slept only five hours because I stayed up finishing the math lab report. Just writing this out.,Academic & Social Stress,train
+398,I finished my biology homework early and went for a walk with my study partner. Trying to sort it out.,Balanced / Positive,train
+399,"Right now Balancing Olympiad training, regular classes, and family expectations feels hectic.",Academic & Social Stress,train
+400,Earlier today Drafting a research paper about youth stress statistics and awareness campaigns.,Balanced / Positive,test
+401,"Today Wake up exhausted and overwhelmed, unable to focus on a single paragraph. Just writing this out.",High Emotional Distress,train
+402,"Today Debugging our literature code took patience, yet getting it to run felt rewarding. Trying to sort it out.",Balanced / Positive,train
+403,Today Everyone in class thinks I'm stupid whenever I raise my hand in physics.,Cognitive Distortion,train
+404,Right now Got a solid grade in physics and built a realistic study schedule for Friday.,Balanced / Positive,train
+405,"Right now Hands are trembling, stomach hurts from dread, and I feel close to breaking down. Trying to sort it out.",High Emotional Distress,train
+406,"Honestly, Feel deeply lonely even in a crowded classroom and it hurts pretending I'm okay. Trying to sort it out.",High Emotional Distress,train
+407,Just now: I keep wanting to cut myself and disappear because the pain won't stop. Needed to log this reflection.,Crisis Escalation,test
+408,Just now: Trapped with no way out and I genuinely want to kill myself tonight.,Crisis Escalation,test
+409,"Earlier today This biology homework is killing me tonight, three assignments due before Friday! Needed to log this reflection.",Academic & Social Stress,test
+410,"After class, If I don't score 100% on the literature test, I am a total failure and useless. Just writing this out.",Cognitive Distortion,train
+411,"Earlier today They were whispering near the lockers, surely laughing at me after informatics class. Needed to log this reflection.",Cognitive Distortion,test
+412,Just now: Juggling three club deadlines and a physics essay due at midnight is tiring. Hope tomorrow goes better.,Academic & Social Stress,test
+413,"Right now My friend took two hours to reply, which proves they hate me and are judging me.",Cognitive Distortion,train
+414,Just now: I shouldn't need rest at all; I'm supposed to handle every topic without effort. Hope tomorrow goes better.,Cognitive Distortion,test
+415,Trapped with no way out and I genuinely want to kill myself tonight.,Crisis Escalation,test
+416,"Right now Every single time I plan my week, everything collapses and will never improve. Just writing this out.",Cognitive Distortion,train
+417,I feel like I have a plan to end my life after everyone is asleep. Trying to sort it out.,Crisis Escalation,train
+418,"After class, Been crying in my room for hours because everything feels unbearably heavy. Trying to sort it out.",High Emotional Distress,train
+419,"Today I can't take this pain anymore, I just want to die and disappear. Just writing this out.",Crisis Escalation,train
+420,"Even with finals approaching, working in 25-minute blocks keeps my mood balanced.",Balanced / Positive,train
+421,"I got a 7 on one economics quiz, so my entire future is ruined forever. Just writing this out.",Cognitive Distortion,train
+422,"After class, Missed two questions on the practice sheet, which shows me exactly what to review. Trying to sort it out.",Balanced / Positive,train
+423,Right now Forgot my flashcards at home and felt flustered before the afternoon math quiz. Trying to sort it out.,Academic & Social Stress,train
+424,"Right now Spent a peaceful evening journaling, listening to music, and resting on time. Trying to sort it out.",Balanced / Positive,train
+425,"Today My friend took two hours to reply, which proves they hate me and are judging me. Just writing this out.",Cognitive Distortion,train
+426,Started cutting myself again after the fight at home because it hurts too much.,Crisis Escalation,train
+427,Our group slides with my study partner are incomplete and the deadline is tonight.,Academic & Social Stress,train
+428,"Hands are trembling, stomach hurts from dread, and I feel close to breaking down.",High Emotional Distress,train
+429,"Honestly, Debugging our physics code took patience, yet getting it to run felt rewarding. Trying to sort it out.",Balanced / Positive,train
+430,"Honestly, Nervous about my economics oral defense tomorrow; my pulse speeds up thinking of it. Just writing this out.",Academic & Social Stress,train
+431,"Honestly, Everyone would be better off without me, there is no reason to live.",Crisis Escalation,train
+432,"Earlier today Tired from coding club rehearsal, though grateful for a supportive friend group.",Balanced / Positive,test
+433,Today I should have known every answer already; I must be perfect every time. Just writing this out.,Cognitive Distortion,train
+434,Hopelessness about catching up has drained all my motivation this whole month.,High Emotional Distress,test
+435,"To be candid, One average grade in informatics proves I'll never succeed at anything important. Hope tomorrow goes better.",Cognitive Distortion,test
+436,Earlier today Hopelessness about catching up has drained all my motivation this whole month. Needed to log this reflection.,High Emotional Distress,test
+437,"Honestly, If I don't score 100% on the informatics test, I am a total failure and useless. Trying to sort it out.",Cognitive Distortion,train
+438,"To be candid, If the judges ask a tough question, my entire semester is a total disaster.",Cognitive Distortion,test
+439,"Right now I don't want to wake up tomorrow, I'm ready to end it all. Just writing this out.",Crisis Escalation,train
+440,Right now I feel like I have a plan to end my life after everyone is asleep. Trying to sort it out.,Crisis Escalation,train
+441,Got a tight timeline for the economics project and need to reorganize my evening tasks.,Academic & Social Stress,test
+442,Slept only five hours because I stayed up finishing the physics lab report. Trying to sort it out.,Academic & Social Stress,train
+443,Today One stumble in my speech means the whole presentation is a complete disaster.,Cognitive Distortion,train
+444,Trapped with no way out and I genuinely want to kill myself tonight. Needed to log this reflection.,Crisis Escalation,test
+445,Everything feels blurry and empty today; trapped under constant emotional exhaustion. Hope tomorrow goes better.,High Emotional Distress,test
+446,"To be candid, The simulator crashed right before submission and stressed me out for twenty minutes. Needed to log this reflection.",Academic & Social Stress,test
+447,Earlier today Waves of panic hit me on the morning bus and I barely made it to first period. Needed to log this reflection.,High Emotional Distress,test
+448,"After class, My friend took two hours to reply, which proves they hate me and are judging me.",Cognitive Distortion,train
+449,"After class, I finished my history homework early and went for a walk with my classmate. Just writing this out.",Balanced / Positive,train
+450,"Just now: If the judges ask a tough question, my entire semester is a total disaster. Needed to log this reflection.",Cognitive Distortion,test
+451,"Honestly, Forgot my flashcards at home and felt flustered before the afternoon math quiz. Trying to sort it out.",Academic & Social Stress,train
+452,"Lately, Laughed so hard with my study partner at lunch I was dying of laughter, mood boosted! Hope tomorrow goes better.",Balanced / Positive,test
+453,"After class, Spent a peaceful evening journaling, listening to music, and resting on time. Trying to sort it out.",Balanced / Positive,train
+454,Slept only five hours because I stayed up finishing the informatics lab report. Just writing this out.,Academic & Social Stress,train
+455,"Honestly, Too much homework this week and my neck feels stiff from studying for hours.",Academic & Social Stress,train
+456,"Missed two questions on the practice sheet, which shows me exactly what to review. Just writing this out.",Balanced / Positive,train
+457,Earlier today Hopelessness about catching up has drained all my motivation this whole month.,High Emotional Distress,test
+458,"After class, I don't want to wake up tomorrow, I'm ready to end it all. Just writing this out.",Crisis Escalation,train
+459,"Lately, Waves of panic hit me on the morning bus and I barely made it to first period. Hope tomorrow goes better.",High Emotional Distress,test
+460,"After class, Spent a peaceful evening journaling, listening to music, and resting on time.",Balanced / Positive,train
+461,Today Started cutting myself again after the fight at home because it hurts too much. Just writing this out.,Crisis Escalation,train
+462,I always mess up everything I try; nothing ever works out for me.,Cognitive Distortion,train
+463,"Honestly, I have two exams tomorrow and feel behind on my economics revision notes.",Academic & Social Stress,train
+464,"After class, I feel like I have a plan to end my life after everyone is asleep. Just writing this out.",Crisis Escalation,train
+465,Been crying in my room for hours because everything feels unbearably heavy. Trying to sort it out.,High Emotional Distress,train
+466,"Just now: They were whispering near the lockers, surely laughing at me after history class. Hope tomorrow goes better.",Cognitive Distortion,test
+467,"After class, My chest feels tight every morning before school and I keep shaking in history. Just writing this out.",High Emotional Distress,train
+468,Drafting a research paper about youth stress statistics and awareness campaigns.,Balanced / Positive,test
+469,"After class, I should have known every answer already; I must be perfect every time. Just writing this out.",Cognitive Distortion,train
+470,Today Thinking seriously about how to hurt myself tonight because nothing helps. Trying to sort it out.,Crisis Escalation,train
+471,My chest feels tight every morning before school and I keep shaking in informatics.,High Emotional Distress,train
+472,Slept only five hours because I stayed up finishing the history lab report. Just writing this out.,Academic & Social Stress,train
+473,"After class, I feel like I have a plan to end my life after everyone is asleep.",Crisis Escalation,train
+474,"After class, Started cutting myself again after the fight at home because it hurts too much.",Crisis Escalation,train
+475,Today I should have known every answer already; I must be perfect every time. Trying to sort it out.,Cognitive Distortion,train
+476,"Lately, This math homework is killing me tonight, three assignments due before Friday! Hope tomorrow goes better.",Academic & Social Stress,test
+477,"Honestly, I got a 7 on one literature quiz, so my entire future is ruined forever. Just writing this out.",Cognitive Distortion,train
+478,"After class, The volume of reading for economics is heavy, so I need a clearer weekly plan. Just writing this out.",Academic & Social Stress,train
+479,"After class, Everyone in class thinks I'm stupid whenever I raise my hand in economics. Just writing this out.",Cognitive Distortion,train
+480,Right now I have two exams tomorrow and feel behind on my economics revision notes. Trying to sort it out.,Academic & Social Stress,train
+481,"Lately, Missing one robotics drill completely destroyed all my chances for nationals.",Cognitive Distortion,test
+482,One stumble in my speech means the whole presentation is a complete disaster. Just writing this out.,Cognitive Distortion,train
+483,"Honestly, I always mess up everything I try; nothing ever works out for me. Trying to sort it out.",Cognitive Distortion,train
+484,"To be candid, Waves of panic hit me on the morning bus and I barely made it to first period. Hope tomorrow goes better.",High Emotional Distress,test
+485,"If the judges ask a tough question, my entire semester is a total disaster. Hope tomorrow goes better.",Cognitive Distortion,test
+486,"Today The volume of reading for math is heavy, so I need a clearer weekly plan. Trying to sort it out.",Academic & Social Stress,train
+487,"Honestly, Got a solid grade in informatics and built a realistic study schedule for Friday. Just writing this out.",Balanced / Positive,train
+488,Earlier today Got a tight timeline for the chemistry project and need to reorganize my evening tasks. Hope tomorrow goes better.,Academic & Social Stress,test
+489,"Just now: Saying goodbye forever in my mind, they'd be better off dead without me. Hope tomorrow goes better.",Crisis Escalation,test
+490,"Today The volume of reading for economics is heavy, so I need a clearer weekly plan.",Academic & Social Stress,train
+491,Nervous about my math oral defense tomorrow; my pulse speeds up thinking of it.,Academic & Social Stress,train
+492,"Earlier today Took a short screen break, drank water, and my concentration feels refreshed. Needed to log this reflection.",Balanced / Positive,test
+493,"After class, I always mess up everything I try; nothing ever works out for me. Just writing this out.",Cognitive Distortion,train
+494,"To be candid, Hiding how anxious and overwhelmed I feel for weeks so I don't burden my sister.",High Emotional Distress,test
+495,Just now: Vreau să mă sinucid și să pun capăt la tot pentru că nu mai rezist. Hope tomorrow goes better.,Crisis Escalation,test
+496,"Today Missed two questions on the practice sheet, which shows me exactly what to review. Just writing this out.",Balanced / Positive,train
+497,"Right now Every single time I plan my week, everything collapses and will never improve. Trying to sort it out.",Cognitive Distortion,train
+498,Today I finished my chemistry homework early and went for a walk with my teammate. Just writing this out.,Balanced / Positive,train
+499,"After class, Hands are trembling, stomach hurts from dread, and I feel close to breaking down. Just writing this out.",High Emotional Distress,train
+500,Right now Thinking about suicide every night this week and I cannot stop. Trying to sort it out.,Crisis Escalation,train
+501,Today Thinking seriously about how to hurt myself tonight because nothing helps.,Crisis Escalation,train
+502,Been crying in my room for hours because everything feels unbearably heavy. Trying to sort it out.,High Emotional Distress,train
+503,"Lately, Vreau să mă sinucid și să pun capăt la tot pentru că nu mai rezist.",Crisis Escalation,test
+504,"Earlier today Laughed so hard with my sister at lunch I was dying of laughter, mood boosted!",Balanced / Positive,test
+505,"Lately, Tired from volleyball rehearsal, though grateful for a supportive friend group.",Balanced / Positive,test
+506,"Honestly, My chest feels tight every morning before school and I keep shaking in informatics. Just writing this out.",High Emotional Distress,train
+507,Right now Got a solid grade in economics and built a realistic study schedule for Friday. Trying to sort it out.,Balanced / Positive,train
+508,Right now Forgot my flashcards at home and felt flustered before the afternoon informatics quiz. Trying to sort it out.,Academic & Social Stress,train
+509,"To be candid, My parents keep asking about mock scores and the history workload pressure is piling up. Hope tomorrow goes better.",Academic & Social Stress,test
+510,"After class, Every single time I plan my week, everything collapses and will never improve. Just writing this out.",Cognitive Distortion,train
+511,"Earlier today This math homework is killing me tonight, three assignments due before Friday! Needed to log this reflection.",Academic & Social Stress,test
+512,The simulator crashed right before submission and stressed me out for twenty minutes.,Academic & Social Stress,test
+513,"Even with finals approaching, working in 25-minute blocks keeps my mood balanced. Just writing this out.",Balanced / Positive,train
+514,"Today Wake up exhausted and overwhelmed, unable to focus on a single paragraph.",High Emotional Distress,train
+515,"To be candid, Everything feels blurry and empty today; trapped under constant emotional exhaustion.",High Emotional Distress,test
+516,"Honestly, The volume of reading for economics is heavy, so I need a clearer weekly plan. Just writing this out.",Academic & Social Stress,train
+517,Right now Slept only five hours because I stayed up finishing the chemistry lab report.,Academic & Social Stress,train
+518,"Honestly, Feel deeply lonely even in a crowded classroom and it hurts pretending I'm okay. Just writing this out.",High Emotional Distress,train
+519,"Lately, My parents keep asking about mock scores and the economics workload pressure is piling up.",Academic & Social Stress,test
+520,Earlier today Hopelessness about catching up has drained all my motivation this whole month. Needed to log this reflection.,High Emotional Distress,test
+521,Sitting in the school hallway trying to breathe because anxiety feels suffocating.,High Emotional Distress,train
+522,"Earlier today They were whispering near the lockers, surely laughing at me after chemistry class.",Cognitive Distortion,test
+523,Right now Nervous about my history oral defense tomorrow; my pulse speeds up thinking of it.,Academic & Social Stress,train
+524,"After class, Too much homework this week and my neck feels stiff from studying for hours. Just writing this out.",Academic & Social Stress,train
+525,Everyone in class thinks I'm stupid whenever I raise my hand in physics. Just writing this out.,Cognitive Distortion,train
+526,Today I have two exams tomorrow and feel behind on my history revision notes.,Academic & Social Stress,train
+527,Just now: I keep wanting to cut myself and disappear because the pain won't stop. Needed to log this reflection.,Crisis Escalation,test
+528,"After class, Nu mai pot deloc, vreau să mor și să scap de toată durerea asta. Just writing this out.",Crisis Escalation,train
+529,"Debugging our biology code took patience, yet getting it to run felt rewarding. Just writing this out.",Balanced / Positive,train
+530,"Laughed so hard with my cousin at lunch I was dying of laughter, mood boosted!",Balanced / Positive,test
+531,"Lately, Saying goodbye forever in my mind, they'd be better off dead without me. Needed to log this reflection.",Crisis Escalation,test
+532,"If I don't score 100% on the biology test, I am a total failure and useless. Just writing this out.",Cognitive Distortion,train
+533,"Missed two questions on the practice sheet, which shows me exactly what to review. Just writing this out.",Balanced / Positive,train
+534,"Earlier today They were whispering near the lockers, surely laughing at me after physics class. Needed to log this reflection.",Cognitive Distortion,test
+535,I feel emotionally shattered and invisible whenever I walk into the cafeteria.,High Emotional Distress,test
+536,"Lately, Everything feels blurry and empty today; trapped under constant emotional exhaustion. Needed to log this reflection.",High Emotional Distress,test
+537,"Lately, Laughed so hard with my sister at lunch I was dying of laughter, mood boosted! Hope tomorrow goes better.",Balanced / Positive,test
+538,"After class, Nu mai pot deloc, vreau să mor și să scap de toată durerea asta. Just writing this out.",Crisis Escalation,train
+539,Today Thinking seriously about how to hurt myself tonight because nothing helps.,Crisis Escalation,train
+540,"Today I can't take this pain anymore, I just want to die and disappear. Just writing this out.",Crisis Escalation,train
+541,Right now Thinking about suicide every night this week and I cannot stop. Just writing this out.,Crisis Escalation,train
+542,Just now: Feeling stretched thin between debate tournament travel and physics worksheets. Needed to log this reflection.,Academic & Social Stress,test
+543,"To be candid, Everything feels blurry and empty today; trapped under constant emotional exhaustion.",High Emotional Distress,test
+544,Missing one volleyball drill completely destroyed all my chances for nationals.,Cognitive Distortion,test
+545,"Honestly, Every single time I plan my week, everything collapses and will never improve. Just writing this out.",Cognitive Distortion,train
+546,"Lately, They were whispering near the lockers, surely laughing at me after literature class. Needed to log this reflection.",Cognitive Distortion,test
+547,"After class, Our group slides with my sister are incomplete and the deadline is tonight.",Academic & Social Stress,train
+548,"To be candid, Drafting a research paper about youth stress statistics and awareness campaigns.",Balanced / Positive,test
+549,Just now: Vreau să mă sinucid și să pun capăt la tot pentru că nu mai rezist.,Crisis Escalation,test
+550,"After class, Been crying in my room for hours because everything feels unbearably heavy. Trying to sort it out.",High Emotional Distress,train
+551,"Honestly, One stumble in my speech means the whole presentation is a complete disaster.",Cognitive Distortion,train
+552,"Took a short screen break, drank water, and my concentration feels refreshed.",Balanced / Positive,test
+553,Right now Started cutting myself again after the fight at home because it hurts too much. Trying to sort it out.,Crisis Escalation,train
+554,"Felt a little nervous before the informatics quiz, but slow breathing kept me steady. Just writing this out.",Balanced / Positive,train
+555,"Earlier today Nobody ever values my contribution in team work, I'm always ignored completely. Needed to log this reflection.",Cognitive Distortion,test
+556,Today Too much homework this week and my neck feels stiff from studying for hours. Trying to sort it out.,Academic & Social Stress,train
+557,"Right now I can't take this pain anymore, I just want to die and disappear. Trying to sort it out.",Crisis Escalation,train
+558,"To be candid, My heart pounds uncontrollably at night and dread keeps me awake until 4 AM. Needed to log this reflection.",High Emotional Distress,test
+559,Today My chest feels tight every morning before school and I keep shaking in history. Just writing this out.,High Emotional Distress,train
+560,"Today Hands are trembling, stomach hurts from dread, and I feel close to breaking down.",High Emotional Distress,train
+561,My heart pounds uncontrollably at night and dread keeps me awake until 4 AM. Hope tomorrow goes better.,High Emotional Distress,test
+562,Earlier today The simulator crashed right before submission and stressed me out for twenty minutes. Hope tomorrow goes better.,Academic & Social Stress,test
+563,I feel like I have a plan to end my life after everyone is asleep. Just writing this out.,Crisis Escalation,train
+564,"Today Everyone would be better off without me, there is no reason to live.",Crisis Escalation,train
+565,Juggling three club deadlines and a chemistry essay due at midnight is tiring. Needed to log this reflection.,Academic & Social Stress,test
+566,"After class, I got a 7 on one physics quiz, so my entire future is ruined forever.",Cognitive Distortion,train
+567,Drafting a research paper about youth stress statistics and awareness campaigns. Hope tomorrow goes better.,Balanced / Positive,test
+568,Got a solid grade in economics and built a realistic study schedule for Friday. Trying to sort it out.,Balanced / Positive,train
+569,Just now: Reviewing economics mistakes calmly with my sister helped me feel confident again. Needed to log this reflection.,Balanced / Positive,test
+570,"Lately, Hiding how anxious and overwhelmed I feel for weeks so I don't burden my best friend.",High Emotional Distress,test
+571,"Lately, Missing one debate drill completely destroyed all my chances for nationals.",Cognitive Distortion,test
+572,Right now Been crying in my room for hours because everything feels unbearably heavy.,High Emotional Distress,train
+573,"Even with finals approaching, working in 25-minute blocks keeps my mood balanced. Just writing this out.",Balanced / Positive,train
+574,"Honestly, Too much homework this week and my neck feels stiff from studying for hours.",Academic & Social Stress,train
+575,"Right now Feel completely numb and emotionally drained, even hobbies feel exhausting. Trying to sort it out.",High Emotional Distress,train
+576,One stumble in my speech means the whole presentation is a complete disaster. Just writing this out.,Cognitive Distortion,train
+577,"Earlier today Laughed so hard with my cousin at lunch I was dying of laughter, mood boosted! Needed to log this reflection.",Balanced / Positive,test
+578,"Lately, Laughed so hard with my classmate at lunch I was dying of laughter, mood boosted! Hope tomorrow goes better.",Balanced / Positive,test
+579,Thinking about suicide every night this week and I cannot stop.,Crisis Escalation,train
+580,"After class, My chest feels tight every morning before school and I keep shaking in chemistry. Just writing this out.",High Emotional Distress,train
+581,"Even with finals approaching, working in 25-minute blocks keeps my mood balanced.",Balanced / Positive,train
+582,"Today I don't want to wake up tomorrow, I'm ready to end it all.",Crisis Escalation,train
+583,"After class, Sitting in the school hallway trying to breathe because anxiety feels suffocating.",High Emotional Distress,train
+584,"After class, Started cutting myself again after the fight at home because it hurts too much.",Crisis Escalation,train
+585,"After class, I feel like I have a plan to end my life after everyone is asleep. Just writing this out.",Crisis Escalation,train
+586,"Honestly, Haven't slept properly for three nights; my mind races nonstop with panic.",High Emotional Distress,train
+587,"Everyone would be better off without me, there is no reason to live. Just writing this out.",Crisis Escalation,train
+588,Just now: Waves of panic hit me on the morning bus and I barely made it to first period. Hope tomorrow goes better.,High Emotional Distress,test
+589,"Right now Spent a peaceful evening journaling, listening to music, and resting on time. Trying to sort it out.",Balanced / Positive,train
+590,"After class, Haven't slept properly for three nights; my mind races nonstop with panic. Just writing this out.",High Emotional Distress,train
+591,Today Been crying in my room for hours because everything feels unbearably heavy. Trying to sort it out.,High Emotional Distress,train
+592,"Honestly, Balancing Olympiad training, regular classes, and family expectations feels hectic. Trying to sort it out.",Academic & Social Stress,train
+593,Right now I always mess up everything I try; nothing ever works out for me. Just writing this out.,Cognitive Distortion,train
+594,"Every single time I plan my week, everything collapses and will never improve. Just writing this out.",Cognitive Distortion,train
+595,"Honestly, One stumble in my speech means the whole presentation is a complete disaster. Trying to sort it out.",Cognitive Distortion,train
+596,"Honestly, The volume of reading for chemistry is heavy, so I need a clearer weekly plan. Trying to sort it out.",Academic & Social Stress,train
+597,"Honestly, Nu mai pot deloc, vreau să mor și să scap de toată durerea asta. Trying to sort it out.",Crisis Escalation,train
+598,Right now Haven't slept properly for three nights; my mind races nonstop with panic.,High Emotional Distress,train
+599,"After class, Talked with my cousin about university applications and felt genuinely encouraged.",Balanced / Positive,train
+600,Today I always mess up everything I try; nothing ever works out for me. Trying to sort it out.,Cognitive Distortion,train
