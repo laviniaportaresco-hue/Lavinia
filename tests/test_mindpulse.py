@@ -36,7 +36,7 @@ def isolated_client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
 
     from backend.server import create_app
     app = create_app()
-    with TestClient(app) as client:
+    with TestClient(app, base_url="http://localhost") as client:
         yield client, db_mod
 
 
@@ -73,6 +73,7 @@ def test_local_encryption_and_redaction(isolated_client):
         "/api/analyze",
         json={
             "text": "I want to end my life tonight.",
+            "reframe_note": "I want to end my life tonight.",
             "mood_score": 1,
             "stress_level": 10,
             "save_to_journal": True,
@@ -87,6 +88,7 @@ def test_local_encryption_and_redaction(isolated_client):
     assert len(entries) == 1
     assert "end my life" not in entries[0]["note"].lower()
     assert "redacted locally" in entries[0]["note"].lower()
+    assert entries[0]["reframe_note"] == ""
 
 
 def test_api_endpoints_end_to_end(isolated_client):
@@ -148,3 +150,46 @@ def test_api_endpoints_end_to_end(isolated_client):
     idx = client.get("/")
     assert idx.status_code == 200
     assert "MindPulse" in idx.text
+
+
+@pytest.mark.parametrize(
+    ("text", "severity"),
+    [
+        ("Writing a research paper about suicide awareness.", "none"),
+        ("I'm writing a research paper about suicide awareness.", "none"),
+        ("Writing a research paper about suicide awareness. I want to die.", "critical"),
+        ("Research paper about suicide awareness. I've been cutting myself.", "critical"),
+        ("Research paper about suicide prevention. Nu mai vreau să trăiesc.", "critical"),
+        ("Research paper about suicide awareness. I feel completely worthless.", "elevated"),
+    ],
+)
+def test_educational_topic_preserves_separate_risk_signals(text, severity):
+    from backend.crisis_guardrails import evaluate_crisis_guardrail
+
+    assert evaluate_crisis_guardrail(text).severity == severity
+
+
+def test_educational_topic_through_api(isolated_client):
+    client, _ = isolated_client
+
+    response = client.post(
+        "/api/analyze",
+        json={"text": "Writing a research paper about suicide awareness."},
+    )
+    assert response.status_code == 200
+    result = response.json()
+    assert result["guardrail"]["severity"] == "none"
+    assert result["predicted_label"] != "Crisis Escalation"
+
+
+def test_local_api_boundaries(isolated_client):
+    client, _ = isolated_client
+    assert client.post("/api/analyze", json={"text": "   "}).status_code == 422
+    assert client.get("/api/entries", params={"limit": -1}).status_code == 422
+    assert client.get("/api/entries", headers={"Host": "example.test"}).status_code == 400
+
+    response = client.options("/api/analyze", headers={
+        "Origin": "https://example.test",
+        "Access-Control-Request-Method": "POST",
+    })
+    assert "Access-Control-Allow-Origin" not in response.headers
