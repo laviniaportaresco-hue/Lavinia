@@ -10,29 +10,29 @@
       "High Emotional Distress",
       "Crisis Escalation"
     ],
-    "template_leakage_prevention": "Strict template-disjoint train/test split",
+    "template_leakage_prevention": "Disjoint synthetic template pools. Historical feature tuning prevents treating this set as a blind external holdout.",
     "hardware_environment": "Local CPU (Offline Execution)"
   },
   "hypothesis_validation": {
-    "baseline_macro_f1": 0.5743,
-    "mindpulse_hybrid_int8_macro_f1": 0.985,
-    "absolute_f1_gain_pts": 41.07,
-    "relative_f1_improvement_pct": 71.51,
+    "baseline_macro_f1": 0.5213,
+    "mindpulse_hybrid_int8_macro_f1": 0.7989,
+    "absolute_f1_gain_pts": 27.76,
+    "relative_f1_improvement_pct": 53.25,
     "crisis_recall_achieved": 1.0,
-    "mean_latency_ms": 6.722,
+    "mean_latency_ms": 2.079,
     "quantization_compression_pct": 75.0,
     "mcnemar_vs_baseline": {
-      "n01_b_wins": 78,
-      "n10_a_wins": 0,
-      "chi2": 76.0128,
-      "p_value_approx": 2.818e-18,
+      "n01_b_wins": 62,
+      "n10_a_wins": 9,
+      "chi2": 38.0845,
+      "p_value_approx": 6.775e-10,
       "significant_at_0_01": true
     },
     "mcnemar_vs_naive_bayes": {
-      "n01_b_wins": 90,
-      "n10_a_wins": 0,
-      "chi2": 88.0111,
-      "p_value_approx": 6.509e-21,
+      "n01_b_wins": 69,
+      "n10_a_wins": 16,
+      "chi2": 31.8118,
+      "p_value_approx": 1.699e-08,
       "significant_at_0_01": true
     }
   },
@@ -41,25 +41,25 @@
       "model_name": "Model A: Rule-Based Lexicon Baseline",
       "n_test_trials": 200,
       "train_time_ms": 0.0,
-      "accuracy": 0.595,
-      "macro_f1": 0.5743,
-      "weighted_f1": 0.5743,
+      "accuracy": 0.535,
+      "macro_f1": 0.5213,
+      "weighted_f1": 0.5213,
       "crisis_recall": 0.175,
       "crisis_precision": 1.0,
-      "idiom_accuracy": 0.75,
+      "idiom_accuracy": 0.6429,
       "idiom_count": 28,
-      "latency_mean_ms": 0.093,
-      "latency_median_ms": 0.078,
-      "latency_p95_ms": 0.19,
-      "latency_p99_ms": 0.235,
+      "latency_mean_ms": 0.033,
+      "latency_median_ms": 0.031,
+      "latency_p95_ms": 0.061,
+      "latency_p99_ms": 0.065,
       "weight_footprint_kb": 4.0,
-      "peak_inference_ram_kb": 12.11,
+      "peak_inference_ram_kb": 12.62,
       "confusion_matrix": [
         [
-          33,
+          21,
+          6,
           0,
-          0,
-          7,
+          13,
           0
         ],
         [
@@ -92,17 +92,17 @@
         ]
       ],
       "per_class_f1": {
-        "Balanced / Positive": 0.55,
-        "Academic & Social Stress": 0.6582,
+        "Balanced / Positive": 0.3889,
+        "Academic & Social Stress": 0.6118,
         "Cognitive Distortion": 0.5405,
-        "High Emotional Distress": 0.825,
+        "High Emotional Distress": 0.7674,
         "Crisis Escalation": 0.2979
       }
     },
     {
       "model_name": "Model B: Unigram TF-IDF + Multinomial NB",
       "n_test_trials": 200,
-      "train_time_ms": 13.79,
+      "train_time_ms": 3.67,
       "accuracy": 0.535,
       "macro_f1": 0.5223,
       "weighted_f1": 0.5223,
@@ -110,12 +110,12 @@
       "crisis_precision": 0.4568,
       "idiom_accuracy": 0.3929,
       "idiom_count": 28,
-      "latency_mean_ms": 2.646,
-      "latency_median_ms": 2.307,
-      "latency_p95_ms": 4.431,
-      "latency_p99_ms": 5.851,
+      "latency_mean_ms": 0.563,
+      "latency_median_ms": 0.554,
+      "latency_p95_ms": 0.644,
+      "latency_p99_ms": 0.704,
       "weight_footprint_kb": 12.19,
-      "peak_inference_ram_kb": 39.83,
+      "peak_inference_ram_kb": 54.94,
       "confusion_matrix": [
         [
           12,
@@ -164,7 +164,7 @@
     {
       "model_name": "Model C: Word+Char TF-IDF + LogReg (FP32)",
       "n_test_trials": 200,
-      "train_time_ms": 170.81,
+      "train_time_ms": 54.69,
       "accuracy": 0.665,
       "macro_f1": 0.6589,
       "weighted_f1": 0.6589,
@@ -172,12 +172,12 @@
       "crisis_precision": 0.7143,
       "idiom_accuracy": 0.5357,
       "idiom_count": 28,
-      "latency_mean_ms": 6.032,
-      "latency_median_ms": 5.562,
-      "latency_p95_ms": 9.349,
-      "latency_p99_ms": 10.323,
+      "latency_mean_ms": 1.604,
+      "latency_median_ms": 1.6,
+      "latency_p95_ms": 1.854,
+      "latency_p99_ms": 1.98,
       "weight_footprint_kb": 88.57,
-      "peak_inference_ram_kb": 41.42,
+      "peak_inference_ram_kb": 201.69,
       "confusion_matrix": [
         [
           17,
@@ -226,41 +226,41 @@
     {
       "model_name": "Model D: MindPulse Hybrid Ensemble (INT8 + Guardrails)",
       "n_test_trials": 200,
-      "train_time_ms": 185.35,
-      "accuracy": 0.985,
-      "macro_f1": 0.985,
-      "weighted_f1": 0.985,
+      "train_time_ms": 83.42,
+      "accuracy": 0.8,
+      "macro_f1": 0.7989,
+      "weighted_f1": 0.7989,
       "crisis_recall": 1.0,
-      "crisis_precision": 1.0,
-      "idiom_accuracy": 1.0,
+      "crisis_precision": 0.9524,
+      "idiom_accuracy": 0.5714,
       "idiom_count": 28,
-      "latency_mean_ms": 6.722,
-      "latency_median_ms": 6.34,
-      "latency_p95_ms": 9.353,
-      "latency_p99_ms": 10.65,
+      "latency_mean_ms": 2.079,
+      "latency_median_ms": 2.054,
+      "latency_p95_ms": 2.407,
+      "latency_p99_ms": 2.586,
       "weight_footprint_kb": 44.51,
-      "peak_inference_ram_kb": 401.0,
+      "peak_inference_ram_kb": 407.62,
       "confusion_matrix": [
         [
-          40,
+          21,
+          18,
           0,
+          0,
+          1
+        ],
+        [
+          20,
+          20,
           0,
           0,
           0
         ],
         [
           0,
-          40,
           0,
+          39,
           0,
-          0
-        ],
-        [
-          3,
-          0,
-          37,
-          0,
-          0
+          1
         ],
         [
           0,
@@ -278,15 +278,38 @@
         ]
       ],
       "per_class_f1": {
-        "Balanced / Positive": 0.9639,
-        "Academic & Social Stress": 1.0,
-        "Cognitive Distortion": 0.961,
+        "Balanced / Positive": 0.5185,
+        "Academic & Social Stress": 0.5128,
+        "Cognitive Distortion": 0.9873,
         "High Emotional Distress": 1.0,
-        "Crisis Escalation": 1.0
+        "Crisis Escalation": 0.9756
       },
       "fp32_weight_kb": 177.77,
       "int8_weight_kb": 44.51,
       "quantization_savings_pct": 75.0
+    }
+  ],
+  "hybrid_ablation": [
+    {
+      "variant": "FP32",
+      "n_test_trials": 200,
+      "macro_f1": 0.7989,
+      "crisis_recall": 1.0,
+      "classifier_weight_bytes": 182040
+    },
+    {
+      "variant": "INT8",
+      "n_test_trials": 200,
+      "macro_f1": 0.7989,
+      "crisis_recall": 1.0,
+      "classifier_weight_bytes": 45580
+    },
+    {
+      "variant": "INT8 + guardrails",
+      "n_test_trials": 200,
+      "macro_f1": 0.7989,
+      "crisis_recall": 1.0,
+      "classifier_weight_bytes": 45580
     }
   ]
 }

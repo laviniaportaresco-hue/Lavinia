@@ -13,6 +13,8 @@ Evaluates 4 NLP architectures across N = 200 unseen held-out test trials
 
 from __future__ import annotations
 
+from sklearn.metrics import recall_score
+
 import json
 import math
 import statistics
@@ -235,6 +237,26 @@ def _generate_charts(results: List[Dict[str, Any]]) -> None:
     plt.close(fig)
 
 
+def run_hybrid_ablation(tr_x, tr_y, te_x, te_y):
+    model = MindPulseHybridInt8Model().fit(tr_x, tr_y, retain_fp32=True)
+    rows = []
+    for name, quantized, guardrails in (
+        ("FP32", False, False),
+        ("INT8", True, False),
+        ("INT8 + guardrails", True, True),
+    ):
+        probs = model.predict_variant(te_x, quantized=quantized, guardrails=guardrails)
+        predictions = [CLASSES[int(i)] for i in probs.argmax(axis=1)]
+        rows.append({
+            "variant": name,
+            "n_test_trials": len(te_y),
+            "macro_f1": round(float(f1_score(te_y, predictions, labels=CLASSES, average="macro", zero_division=0)), 4),
+            "crisis_recall": round(float(recall_score(te_y, predictions, labels=["Crisis Escalation"], average="macro", zero_division=0)), 4),
+            "classifier_weight_bytes": model.int8_total_bytes if quantized else model.fp32_total_bytes,
+        })
+    return rows
+
+
 def run_all_benchmarks() -> Dict[str, Any]:
     generate_dataset()
     tr_x, tr_y, te_x, te_y = load_dataset()
@@ -275,7 +297,7 @@ def run_all_benchmarks() -> Dict[str, Any]:
             "test_samples": len(te_x),
             "num_classes": len(CLASSES),
             "classes": CLASSES,
-            "template_leakage_prevention": "Strict template-disjoint train/test split",
+            "template_leakage_prevention": "Disjoint synthetic template pools. Historical feature tuning prevents treating this set as a blind external holdout.",
             "hardware_environment": "Local CPU (Offline Execution)",
         },
         "hypothesis_validation": {
@@ -290,6 +312,7 @@ def run_all_benchmarks() -> Dict[str, Any]:
             "mcnemar_vs_naive_bayes": mcnemar_vs_nb,
         },
         "models": clean_models,
+        "hybrid_ablation": run_hybrid_ablation(tr_x, tr_y, te_x, te_y),
     }
 
     RESULTS_JSON.parent.mkdir(parents=True, exist_ok=True)
