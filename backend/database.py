@@ -178,7 +178,7 @@ def save_mood_entry(
                 distortion_type or "None",
                 guardrail_severity,
                 encrypt_text(safe_note),
-                encrypt_text(reframe_note) if reframe_note else "",
+                encrypt_text(reframe_note) if reframe_note and guardrail_severity != "critical" else "",
             ),
         )
         conn.commit()

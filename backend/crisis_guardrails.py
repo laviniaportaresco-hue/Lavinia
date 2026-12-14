@@ -4,8 +4,8 @@ Deterministic Crisis & Self-Harm Escalation Guardrail Layer.
 Responsible AI Design Principle:
 Mental wellness applications must NEVER rely solely on probabilistic ML/LLM
 outputs to detect acute self-harm or crisis risk. This module executes
-deterministically BEFORE any statistical classifier, guaranteeing 100% recall
-on high-risk lexical patterns in English and Romanian and immediately surfacing
+deterministically to detect defined high-risk lexical patterns in English and
+Romanian and immediately surface
 verified crisis helplines without storing raw unencrypted crisis disclosures.
 """
 
@@ -79,10 +79,24 @@ _ELEVATED_PATTERNS: Tuple[Tuple[str, str], ...] = (
     (r"\b(trapped\s+with\s+no\s+way\s+out|unbearable\s+pain|nu\s+mai\s+pot\s+deloc|f[ăa]r[ăa]\s+ie[șs]ire)\b", "acute_distress_marker"),
 )
 
-# Safe educational / hypothetical negation context checks to prevent false alarms on awareness discussion
-_EDUCATIONAL_EXCLUSIONS: Tuple[str, ...] = (
-    r"\b(research\s+paper\s+about|statistics\s+on|awareness\s+campaign|helpline\s+number\s+for\s+a\s+friend)\b",
+# Exempt only explicitly educational topic mentions. Other crisis text in the
+# same message must still be evaluated.
+_EDUCATIONAL_TOPIC = re.compile(
+    r"\b(?:research\s+paper\s+(?:about|on)|statistics\s+on)\s+"
+    r"(?:suicide|self[-\s]?harm)\s+(?:awareness|prevention)\b"
+    r"|\b(?:suicide|self[-\s]?harm)\s+awareness\s+campaign\b"
 )
+
+
+def is_educational_topic_only(text: str) -> bool:
+    """Recognize a standalone academic task without masking mixed disclosures."""
+    normalized = " ".join(text.lower().split()).rstrip(".!?")
+    topic = _EDUCATIONAL_TOPIC.search(normalized)
+    return bool(
+        topic
+        and topic.end() == len(normalized)
+        and re.fullmatch(r"(?:i(?:'m| am) )?(?:writing |preparing )?(?:a |an )?", normalized[:topic.start()])
+    )
 
 
 @dataclass
@@ -118,9 +132,10 @@ def evaluate_crisis_guardrail(text: str) -> GuardrailResult:
             helplines=[],
         )
 
+    crisis_text = _EDUCATIONAL_TOPIC.sub(".", normalized)
     matched_critical: List[str] = []
     for pattern, rule_name in _CRITICAL_PATTERNS:
-        if re.search(pattern, normalized, flags=re.IGNORECASE):
+        if re.search(pattern, crisis_text):
             matched_critical.append(rule_name)
 
     if matched_critical:
@@ -140,11 +155,9 @@ def evaluate_crisis_guardrail(text: str) -> GuardrailResult:
         )
 
     matched_elevated: List[str] = []
-    is_educational = any(re.search(p, normalized, flags=re.IGNORECASE) for p in _EDUCATIONAL_EXCLUSIONS)
-    if not is_educational:
-        for pattern, rule_name in _ELEVATED_PATTERNS:
-            if re.search(pattern, normalized, flags=re.IGNORECASE):
-                matched_elevated.append(rule_name)
+    for pattern, rule_name in _ELEVATED_PATTERNS:
+        if re.search(pattern, normalized):
+            matched_elevated.append(rule_name)
 
     elapsed = round((time.perf_counter() - t0) * 1000, 4)
     if matched_elevated:

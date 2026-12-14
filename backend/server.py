@@ -17,11 +17,11 @@ from pathlib import Path
 from typing import Any, AsyncIterator, Dict, Optional
 
 import uvicorn
-from fastapi import FastAPI, HTTPException
-from fastapi.middleware.cors import CORSMiddleware
+from fastapi import FastAPI, HTTPException, Query
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from backend.database import (
     get_analytics_summary,
@@ -41,6 +41,11 @@ FIGURES_DIR = BASE_DIR / "docs" / "figures"
 
 class AnalyzeRequest(BaseModel):
     text: str = Field(..., min_length=1, max_length=4000)
+    @field_validator("text", mode="before")
+    @classmethod
+    def strip_text(cls, value):
+        return value.strip() if isinstance(value, str) else value
+
     mood_score: int = Field(5, ge=1, le=10)
     stress_level: int = Field(5, ge=1, le=10)
     save_to_journal: bool = Field(True)
@@ -58,7 +63,7 @@ class RoiRequest(BaseModel):
     num_students: int = Field(600, ge=10, le=50000)
     commercial_cost_per_student_eur: float = Field(24.0, ge=1.0, le=500.0)
     counselor_hourly_rate_eur: float = Field(14.0, ge=1.0, le=200.0)
-    hours_saved_per_week: float = Field(6.0, ge=0.5, le=80.0)
+    hours_saved_per_week: float = Field(0.0, ge=0.0, le=80.0)
 
 
 def create_app() -> FastAPI:
@@ -76,10 +81,9 @@ def create_app() -> FastAPI:
     )
 
     app.add_middleware(
-        CORSMiddleware,
-        allow_origins=["*"],
-        allow_methods=["*"],
-        allow_headers=["*"],
+        TrustedHostMiddleware,
+        allowed_hosts=["localhost", "127.0.0.1", "[::1]"],
+        www_redirect=False,
     )
 
     @app.get("/api/health")
@@ -123,7 +127,7 @@ def create_app() -> FastAPI:
         return result
 
     @app.get("/api/entries")
-    def get_entries(limit: int = 30) -> Dict[str, Any]:
+    def get_entries(limit: int = Query(30, ge=1, le=100)) -> Dict[str, Any]:
         return {"entries": list_mood_entries(limit=limit, decrypt_notes=True)}
 
     @app.post("/api/cbt-session")
@@ -192,7 +196,7 @@ def create_app() -> FastAPI:
             ],
             "deterministic_guardrails": (
                 "Dual-language (EN/RO) regex/rule safety layer executes before ML classification "
-                "to guarantee 100% recall on acute self-harm triggers and surface verified Moldova/EU helplines."
+                "to detect defined crisis language patterns and display local support resources."
             ),
             "cited_frameworks_and_licenses": [
                 {"name": "Beck Cognitive Behavioral Therapy (CBT) Thought Record Framework", "type": "Clinical Methodology Reference"},

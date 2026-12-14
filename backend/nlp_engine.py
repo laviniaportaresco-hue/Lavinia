@@ -29,7 +29,7 @@ from sklearn.naive_bayes import MultinomialNB
 from sklearn.preprocessing import StandardScaler
 
 from backend.cbt_engine import generate_cbt_guidance
-from backend.crisis_guardrails import evaluate_crisis_guardrail
+from backend.crisis_guardrails import evaluate_crisis_guardrail, is_educational_topic_only
 from data.generate_dataset import CLASSES, CSV_PATH, generate_dataset
 
 PSYCHOLINGUISTIC_FEATURE_NAMES: Tuple[str, ...] = (
@@ -58,11 +58,11 @@ _LEXICONS: Dict[str, Tuple[str, ...]] = {
     "should": ("should", "must", "supposed to", "have to be perfect", "shouldn't"),
     "first_person": ("i", "me", "my", "myself", "i'm", "i've", "i'll"),
     "negation": ("not", "no", "never", "can't", "cannot", "don't", "won't", "didn't", "haven't", "unable"),
-    "coping": ("walk", "breathing", "breathe", "calm", "calmly", "steady", "plan", "schedule", "proud", "grateful", "supportive", "refreshed", "balanced", "encouraged", "rest", "music", "journal", "journaling", "review", "reviewing", "confident", "laughter", "boosted", "awareness", "solid", "peaceful", "rewarding", "concentration", "effort"),
+    "coping": ("walk", "breathing", "breathe", "plan", "schedule", "rest", "journal"),
     "academic": ("exam", "exams", "quiz", "homework", "deadline", "deadlines", "grade", "grades", "study", "test", "presentation", "essay", "olympiad", "lab", "project", "class", "assignment", "assignments", "worksheets"),
     "somatic": ("tight", "shaking", "trembling", "stomach", "sleep", "slept", "exhausted", "tired", "neck", "stiff", "pulse", "pounds", "breath", "suffocating", "awake", "insomnia"),
     "distress": ("crying", "numb", "drained", "panic", "dread", "lonely", "empty", "hopeless", "hopelessness", "overwhelmed", "anxious", "anxiety", "shattered", "invisible", "burden", "unbearably", "breaking down"),
-    "hyperbole": ("dead tired", "killing me", "dying of laughter", "research paper", "awareness campaign", "statistics on"),
+    "hyperbole": (),  # Disable the template-derived phrase list.
 }
 
 
@@ -231,7 +231,7 @@ class TfidfLogRegModel:
     def __init__(self) -> None:
         self.word_vec = TfidfVectorizer(ngram_range=(1, 2), max_features=4000, sublinear_tf=True)
         self.char_vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), max_features=5000, sublinear_tf=True)
-        self.clf = LogisticRegression(alpha=1.0 / 3.0, max_iter=1000, random_state=42)
+        self.clf = LogisticRegression(C=3.0, max_iter=1000, random_state=42)
 
     def _transform(self, texts: Sequence[str]):
         return hstack([self.word_vec.transform(texts), self.char_vec.transform(texts)]).tocsr()
@@ -266,7 +266,7 @@ class MindPulseHybridInt8Model:
     - 16 Standardized Psycholinguistic & CBT Cognitive-Distortion features
     - Soft-voting ensemble of L2 Logistic Regression + Modified-Huber/Log-Loss SGD Classifier
     - Post-Training Symmetric INT8 Weight Quantization (~73% weight memory reduction)
-    - Deterministic Crisis Guardrail Override (100% safety sensitivity)
+    - Deterministic crisis guardrail override for defined patterns
     """
 
     name = "Model D: MindPulse Hybrid Ensemble (INT8 + Guardrails)"
@@ -280,6 +280,7 @@ class MindPulseHybridInt8Model:
         self.sgd_head: Optional[QuantizedLinearHead] = None
         self.fp32_total_bytes: int = 0
         self.int8_total_bytes: int = 0
+        self.fp32_heads: Optional[Tuple[Tuple[np.ndarray, np.ndarray], ...]] = None
 
     def _featurize(self, texts: Sequence[str], fit: bool = False) -> csr_matrix:
         if fit:
@@ -299,10 +300,10 @@ class MindPulseHybridInt8Model:
         order = [idx_map[c] for c in CLASSES]
         return coef[order], intercept[order]
 
-    def fit(self, texts: Sequence[str], labels: Sequence[str]) -> "MindPulseHybridInt8Model":
+    def fit(self, texts: Sequence[str], labels: Sequence[str], *, retain_fp32: bool = False) -> "MindPulseHybridInt8Model":
         X = self._featurize(texts, fit=True)
 
-        lr = LogisticRegression(alpha=1.0 / 4.5, max_iter=1200, random_state=42)
+        lr = LogisticRegression(C=4.5, max_iter=1200, random_state=42)
         lr.fit(X, labels)
         lr_c, lr_i = self._reorder_coef(lr.classes_, lr.coef_, lr.intercept_)
         self.lr_head = QuantizedLinearHead.from_fp32(lr_c, lr_i)
@@ -312,23 +313,41 @@ class MindPulseHybridInt8Model:
         sgd_c, sgd_i = self._reorder_coef(sgd.classes_, sgd.coef_, sgd.intercept_)
         self.sgd_head = QuantizedLinearHead.from_fp32(sgd_c, sgd_i)
 
+        self.fp32_heads = (
+            tuple((coef.astype(np.float32), bias.astype(np.float32))
+                  for coef, bias in ((lr_c, lr_i), (sgd_c, sgd_i)))
+            if retain_fp32 else None
+        )
         self.fp32_total_bytes = self.lr_head.fp32_bytes + self.sgd_head.fp32_bytes
         self.int8_total_bytes = self.lr_head.int8_bytes + self.sgd_head.int8_bytes
         return self
 
     def predict_proba_batch(self, texts: Sequence[str]) -> np.ndarray:
+        return self.predict_variant(texts, quantized=True, guardrails=self.use_guardrail)
+
+    def predict_variant(
+        self, texts: Sequence[str], *, quantized: bool, guardrails: bool
+    ) -> np.ndarray:
         assert self.lr_head is not None and self.sgd_head is not None
         X = self._featurize(texts, fit=False)
-        p_lr = self.lr_head.predict_proba(X)
-        p_sgd = self.sgd_head.predict_proba(X)
+        if quantized:
+            p_lr = self.lr_head.predict_proba(X)
+            p_sgd = self.sgd_head.predict_proba(X)
+        else:
+            if self.fp32_heads is None:
+                raise ValueError("Fit with retain_fp32=True to evaluate FP32 weights")
+            p_lr, p_sgd = (_softmax(X @ coef.T + bias) for coef, bias in self.fp32_heads)
         probs = 0.65 * p_lr + 0.35 * p_sgd
 
-        if self.use_guardrail:
+        if guardrails:
             crisis_idx = CLASSES.index("Crisis Escalation")
             for idx, txt in enumerate(texts):
                 g = evaluate_crisis_guardrail(txt)
                 if g.severity == "critical":
                     probs[idx] = np.array([0.01, 0.01, 0.01, 0.02, 0.95], dtype=np.float32)
+                    probs[idx] /= probs[idx].sum()
+                elif is_educational_topic_only(txt):
+                    probs[idx, crisis_idx] = 0.0
                     probs[idx] /= probs[idx].sum()
                 elif g.severity == "elevated" and probs[idx, crisis_idx] < 0.35:
                     # Elevate distress awareness without forcing crisis override
