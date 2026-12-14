@@ -73,7 +73,7 @@
             </div>
 
             <label for="reflectionInput" class="field-label">What is on your mind right now?</label>
-            <textarea id="reflectionInput" rows="5" placeholder="Write how your day, classes, or thoughts feel... Everything stays encrypted on your device."></textarea>
+            <textarea id="reflectionInput" rows="5" maxlength="4000" placeholder="Write how your day, classes, or thoughts feel... Everything stays encrypted on your device."></textarea>
 
             <div class="quick-samples">
               <span class="muted">Quick Jury Test Presets:</span>
@@ -85,7 +85,7 @@
             </div>
 
             <label for="reframeInput" class="field-label">Optional CBT Balanced Reframe (Saved Encrypted)</label>
-            <input id="reframeInput" type="text" placeholder="Write a calmer, evidence-based perspective..." />
+            <input id="reframeInput" type="text" maxlength="2000" placeholder="Write a calmer, evidence-based perspective..." />
 
             <div class="action-row">
               <label class="checkbox-inline">
@@ -97,6 +97,7 @@
           </div>
 
           <div class="card" id="analysisResultCard">
+            <p id="analysisFeedback" role="status" class="feedback-msg"></p>
             <div class="card-header-flex">
               <h3>Neuro-Emotional &amp; CBT Output</h3>
               <span class="badge badge-muted" id="latencyBadge">Ready</span>
@@ -234,8 +235,8 @@
         <div class="card">
           <div class="card-header-flex">
             <div>
-              <h3>MoldSEF Experimental Validation (N = 200 Held-Out Trials)</h3>
-              <p class="muted small">Strict template-disjoint evaluation comparing 4 local NLP architectures</p>
+              <h3>Synthetic Development Benchmark (N = 200)</h3>
+              <p class="muted small">Four local NLP architectures compared on a synthetic development set</p>
             </div>
             <span class="badge badge-teal" id="mcnemarBadge">Loading...</span>
           </div>
@@ -286,14 +287,14 @@
             <label class="field-label" for="roiStudents">Students Enrolled</label>
             <input id="roiStudents" type="number" value="600" min="10" max="50000" />
 
-            <label class="field-label" for="roiCommercialCost">Commercial SaaS Alternative (EUR / student / year)</label>
+            <label class="field-label" for="roiCommercialCost">Commercial Price Scenario (EUR / student / year)</label>
             <input id="roiCommercialCost" type="number" value="24" min="1" max="500" />
 
             <label class="field-label" for="roiHourlyRate">School Counselor Hourly Cost (EUR / hr)</label>
             <input id="roiHourlyRate" type="number" value="14" min="1" max="200" />
 
-            <label class="field-label" for="roiHoursSaved">Counselor Triage Hours Saved / Week</label>
-            <input id="roiHoursSaved" type="number" value="6" min="0.5" max="80" step="0.5" />
+            <label class="field-label" for="roiHoursSaved">Estimated Counselor Hours Reallocated / Week</label>
+            <input id="roiHoursSaved" type="number" value="0" min="0" max="80" step="0.5" />
 
             <button id="calcRoiBtn" class="btn-primary full-width">Calculate Annual School ROI</button>
           </div>

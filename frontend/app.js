@@ -2,7 +2,7 @@ const TAB_META = {
   checkin: ["Emotional Check-In & Cognitive Analysis", "Real-time local NLP + Psycholinguistic CBT engine with deterministic crisis guardrails"],
   cbt: ["CBT & Physiological Regulation Lab", "Guided breathing biofeedback, sensory grounding, and distress tracking"],
   journal: ["Encrypted Mood Journal & Analytics", "100% local SQLite storage with Fernet AES-128-CBC + HMAC-SHA256 encryption"],
-  benchmarks: ["Scientific Benchmarks (N = 200 Trials)", "Comparative evaluation of 4 architectures on unseen template-disjoint trials"],
+  benchmarks: ["Scientific Benchmarks (N = 200 Trials)", "Four architectures evaluated on a synthetic development set"],
   roi: ["Economic ROI & School Deployment", "30-Point MoldSEF financial cost-benefit calculator (EUR)"],
   ethics: ["Responsible AI & Clinical Boundaries", "Privacy architecture, citations, open-source licenses, and safety guardrails"],
 };
@@ -38,7 +38,12 @@ document.querySelectorAll(".quick-samples .chip").forEach((chip) => {
 // Analyze Endpoint
 document.getElementById("analyzeBtn").addEventListener("click", async () => {
   const text = document.getElementById("reflectionInput").value.trim();
-  if (!text) return;
+  const feedback = document.getElementById("analysisFeedback");
+  feedback.textContent = "";
+  if (!text) {
+    feedback.textContent = "Enter a reflection first.";
+    return;
+  }
 
   const btn = document.getElementById("analyzeBtn");
   btn.disabled = true;
@@ -56,8 +61,11 @@ document.getElementById("analyzeBtn").addEventListener("click", async () => {
         reframe_note: document.getElementById("reframeInput").value.trim(),
       }),
     });
+    if (!resp.ok) throw new Error("Analysis request failed");
     const data = await resp.json();
     renderAnalysisResult(data);
+  } catch {
+    feedback.textContent = "Could not analyze the reflection. Check the local server and try again.";
   } finally {
     btn.disabled = false;
     btn.textContent = "Analyze & Get CBT Guidance";
@@ -129,10 +137,14 @@ function renderAnalysisResult(data) {
 // Breathing Pacer
 let breathMode = "478";
 let breathInterval = null;
-let breathCycles = 0;
+let breathStartedAt = null;
+let breathElapsedMs = 0;
 
 document.querySelectorAll("[data-breath]").forEach((btn) => {
   btn.addEventListener("click", () => {
+    if (breathInterval) return;
+    breathElapsedMs = 0;
+    document.getElementById("breathCycleCount").textContent = "Completed cycles: 0";
     document.querySelectorAll("[data-breath]").forEach((b) => b.classList.remove("active-mode"));
     btn.classList.add("active-mode");
     breathMode = btn.dataset.breath;
@@ -154,53 +166,70 @@ document.getElementById("startBreathBtn").addEventListener("click", () => {
           { label: "Exhale", cls: "exhale", sec: 4 },
           { label: "Hold", cls: "hold", sec: 4 },
         ];
-  let pIdx = 0;
-  let rem = phases[0].sec;
+  const cycleSeconds = phases.reduce((total, phase) => total + phase.sec, 0);
   const circle = document.getElementById("breathCircle");
+  breathStartedAt = performance.now();
 
   const tick = () => {
-    const p = phases[pIdx];
-    circle.className = `breath-circle ${p.cls}`;
-    document.getElementById("breathPhase").textContent = p.label;
-    document.getElementById("breathTimer").textContent = `${rem}s`;
-    rem -= 1;
-    if (rem < 0) {
-      pIdx += 1;
-      if (pIdx >= phases.length) {
-        pIdx = 0;
-        breathCycles += 1;
-        document.getElementById("breathCycleCount").textContent = `Completed cycles: ${breathCycles}`;
+    const elapsed = Math.floor((breathElapsedMs + performance.now() - breathStartedAt) / 1000);
+    let offset = elapsed % cycleSeconds;
+    for (const phase of phases) {
+      if (offset < phase.sec) {
+        circle.className = `breath-circle ${phase.cls}`;
+        document.getElementById("breathPhase").textContent = phase.label;
+        document.getElementById("breathTimer").textContent = `${phase.sec - offset}s`;
+        break;
       }
-      rem = phases[pIdx].sec;
+      offset -= phase.sec;
     }
+    document.getElementById("breathCycleCount").textContent = `Completed cycles: ${Math.floor(elapsed / cycleSeconds)}`;
   };
   tick();
-  breathInterval = setInterval(tick, 1000);
+  breathInterval = setInterval(tick, 250);
 });
 
 document.getElementById("stopBreathBtn").addEventListener("click", () => {
   clearInterval(breathInterval);
   breathInterval = null;
+  if (breathStartedAt !== null) {
+    breathElapsedMs += performance.now() - breathStartedAt;
+    breathStartedAt = null;
+  }
   document.getElementById("breathCircle").className = "breath-circle";
   document.getElementById("breathPhase").textContent = "Paused";
 });
 
 document.getElementById("logCbtBtn").addEventListener("click", async () => {
+  const button = document.getElementById("logCbtBtn");
+  const feedback = document.getElementById("cbtLogFeedback");
   const pre = Number(document.getElementById("preDistress").value);
   const post = Number(document.getElementById("postDistress").value);
-  const resp = await fetch("/api/cbt-session", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      exercise_type: breathMode === "478" ? "4-7-8 Breathing + Grounding" : "Box Breathing + Grounding",
-      duration_seconds: Math.max(breathCycles * 16, 60),
-      pre_distress: pre,
-      post_distress: post,
-    }),
-  });
-  const res = await resp.json();
-  document.getElementById("cbtLogFeedback").textContent =
-    `Saved CBT session #${res.session_id} locally (distress change: ${res.distress_delta >= 0 ? "-" : "+"}${Math.abs(res.distress_delta)} pts).`;
+  if (![pre, post].every((score) => Number.isInteger(score) && score >= 1 && score <= 10)) {
+    feedback.textContent = "Enter whole distress scores from 1 to 10.";
+    return;
+  }
+
+  const runningMs = breathStartedAt === null ? 0 : performance.now() - breathStartedAt;
+  button.disabled = true;
+  try {
+    const resp = await fetch("/api/cbt-session", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        exercise_type: breathMode === "478" ? "4-7-8 Breathing + Grounding" : "Box Breathing + Grounding",
+        duration_seconds: Math.min(7200, Math.floor((breathElapsedMs + runningMs) / 1000)),
+        pre_distress: pre,
+        post_distress: post,
+      }),
+    });
+    if (!resp.ok) throw new Error("CBT session request failed");
+    const result = await resp.json();
+    feedback.textContent = `Saved CBT session #${result.session_id} locally.`;
+  } catch {
+    feedback.textContent = "Could not save the session. Check the local server and try again.";
+  } finally {
+    button.disabled = false;
+  }
 });
 
 // Journal & Analytics
@@ -273,10 +302,10 @@ async function loadBenchmarks() {
   const hv = data.hypothesis_validation;
 
   document.getElementById("mcnemarBadge").textContent =
-    `McNemar p = ${hv.mcnemar_vs_baseline.p_value_approx} (p < 0.01 Verified)`;
+    `McNemar p = ${hv.mcnemar_vs_baseline.p_value_approx} (synthetic trials)`;
 
   document.getElementById("benchKpis").innerHTML = `
-    <div class="kpi-card"><span class="muted small">Held-Out Test Trials</span><strong>N = ${data.experiment_metadata.test_samples}</strong></div>
+    <div class="kpi-card"><span class="muted small">Synthetic Evaluation Trials</span><strong>N = ${data.experiment_metadata.test_samples}</strong></div>
     <div class="kpi-card"><span class="muted small">Hybrid Macro-F1</span><strong>${(hv.mindpulse_hybrid_int8_macro_f1 * 100).toFixed(2)}%</strong></div>
     <div class="kpi-card"><span class="muted small">Gain vs Baseline</span><strong>+${hv.absolute_f1_gain_pts} pts</strong></div>
     <div class="kpi-card"><span class="muted small">Crisis Recall</span><strong>${(hv.crisis_recall_achieved * 100).toFixed(1)}%</strong></div>
@@ -312,6 +341,10 @@ async function calculateRoi() {
       hours_saved_per_week: Number(document.getElementById("roiHoursSaved").value),
     }),
   });
+  if (!resp.ok) {
+    document.getElementById("roiBreakdown").textContent = "Check the calculator values and try again.";
+    return;
+  }
   const r = await resp.json();
   document.getElementById("roiCommVal").textContent = `€${r.annual_commercial_cost_eur.toLocaleString()}/yr`;
   document.getElementById("roiMpVal").textContent = `€${r.annual_mindpulse_cost_eur.toLocaleString()}/yr (€${r.per_student_mindpulse_cost_eur}/student)`;
