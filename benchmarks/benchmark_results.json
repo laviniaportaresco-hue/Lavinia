@@ -1,0 +1,405 @@
+{
+  "experiment_metadata": {
+    "train_samples": 400,
+    "test_samples": 200,
+    "unique_test_texts": 200,
+    "idiom_and_edge_cases": 28,
+    "num_classes": 5,
+    "classes": [
+      "Balanced / Positive",
+      "Academic & Social Stress",
+      "Cognitive Distortion",
+      "High Emotional Distress",
+      "Crisis Escalation"
+    ],
+    "template_leakage_prevention": "200 strictly unique, individually authored held-out test reflections (zero template repetition and zero train/test overlap) enabling valid independent-trial McNemar paired significance testing.",
+    "hardware_environment": "Local CPU (Offline Execution)"
+  },
+  "hypothesis_validation": {
+    "baseline_macro_f1": 0.4487,
+    "mindpulse_hybrid_int8_macro_f1": 0.9502,
+    "absolute_f1_gain_pts": 50.15,
+    "relative_f1_improvement_pct": 111.77,
+    "meets_30pt_hypothesis_threshold": true,
+    "crisis_recall_achieved": 1.0,
+    "crisis_precision_achieved": 1.0,
+    "idiom_resilience_achieved": 0.8571,
+    "mean_latency_ms": 4.173,
+    "p95_latency_ms": 4.901,
+    "quantization_compression_pct": 75.0,
+    "mcnemar_vs_baseline": {
+      "n01_b_wins": 105,
+      "n10_a_wins": 2,
+      "chi2": 97.2336,
+      "p_value_approx": 6.161e-23,
+      "significant_at_0_01": true
+    },
+    "mcnemar_vs_naive_bayes": {
+      "n01_b_wins": 19,
+      "n10_a_wins": 4,
+      "chi2": 8.5217,
+      "p_value_approx": 0.003509,
+      "significant_at_0_01": true
+    },
+    "mcnemar_vs_logreg": {
+      "n01_b_wins": 11,
+      "n10_a_wins": 3,
+      "chi2": 3.5,
+      "p_value_approx": 0.06137,
+      "significant_at_0_01": false
+    },
+    "train_5fold_cv": {
+      "cv_folds": 5,
+      "cv_macro_f1_mean": 0.9675,
+      "cv_macro_f1_std": 0.0349,
+      "cv_accuracy_mean": 0.9675
+    }
+  },
+  "models": [
+    {
+      "model_name": "Model A: Rule-Based Lexicon Baseline",
+      "n_test_trials": 200,
+      "train_time_ms": 0.0,
+      "accuracy": 0.435,
+      "macro_f1": 0.4487,
+      "weighted_f1": 0.4487,
+      "crisis_recall": 0.275,
+      "crisis_precision": 0.8462,
+      "idiom_accuracy": 0.4286,
+      "idiom_correct": 12,
+      "idiom_count": 28,
+      "latency_mean_ms": 0.035,
+      "latency_median_ms": 0.032,
+      "latency_p95_ms": 0.055,
+      "latency_p99_ms": 0.06,
+      "weight_footprint_kb": 4.0,
+      "peak_inference_ram_kb": 14.39,
+      "confusion_matrix": [
+        [
+          24,
+          8,
+          0,
+          6,
+          2
+        ],
+        [
+          17,
+          16,
+          0,
+          7,
+          0
+        ],
+        [
+          12,
+          11,
+          17,
+          0,
+          0
+        ],
+        [
+          16,
+          2,
+          3,
+          19,
+          0
+        ],
+        [
+          24,
+          0,
+          4,
+          1,
+          11
+        ]
+      ],
+      "per_class_f1": {
+        "Balanced / Positive": 0.3609,
+        "Academic & Social Stress": 0.4156,
+        "Cognitive Distortion": 0.5312,
+        "High Emotional Distress": 0.5205,
+        "Crisis Escalation": 0.4151
+      }
+    },
+    {
+      "model_name": "Model B: Unigram TF-IDF + Multinomial NB",
+      "n_test_trials": 200,
+      "train_time_ms": 7.87,
+      "accuracy": 0.875,
+      "macro_f1": 0.8716,
+      "weighted_f1": 0.8716,
+      "crisis_recall": 1.0,
+      "crisis_precision": 0.9756,
+      "idiom_accuracy": 0.6786,
+      "idiom_correct": 19,
+      "idiom_count": 28,
+      "latency_mean_ms": 1.412,
+      "latency_median_ms": 1.383,
+      "latency_p95_ms": 1.544,
+      "latency_p99_ms": 1.798,
+      "weight_footprint_kb": 40.62,
+      "peak_inference_ram_kb": 71.03,
+      "confusion_matrix": [
+        [
+          28,
+          7,
+          0,
+          4,
+          1
+        ],
+        [
+          4,
+          30,
+          4,
+          2,
+          0
+        ],
+        [
+          1,
+          1,
+          38,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          39,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          40
+        ]
+      ],
+      "per_class_f1": {
+        "Balanced / Positive": 0.7568,
+        "Academic & Social Stress": 0.7692,
+        "Cognitive Distortion": 0.9268,
+        "High Emotional Distress": 0.9176,
+        "Crisis Escalation": 0.9877
+      }
+    },
+    {
+      "model_name": "Model C: Word+Char TF-IDF + LogReg (FP32)",
+      "n_test_trials": 200,
+      "train_time_ms": 177.0,
+      "accuracy": 0.91,
+      "macro_f1": 0.91,
+      "weighted_f1": 0.91,
+      "crisis_recall": 1.0,
+      "crisis_precision": 1.0,
+      "idiom_accuracy": 0.6786,
+      "idiom_correct": 19,
+      "idiom_count": 28,
+      "latency_mean_ms": 3.457,
+      "latency_median_ms": 3.418,
+      "latency_p95_ms": 3.853,
+      "latency_p99_ms": 4.091,
+      "weight_footprint_kb": 165.84,
+      "peak_inference_ram_kb": 45.73,
+      "confusion_matrix": [
+        [
+          31,
+          7,
+          0,
+          2,
+          0
+        ],
+        [
+          5,
+          34,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          39,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          38,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          40
+        ]
+      ],
+      "per_class_f1": {
+        "Balanced / Positive": 0.7848,
+        "Academic & Social Stress": 0.8395,
+        "Cognitive Distortion": 0.9873,
+        "High Emotional Distress": 0.9383,
+        "Crisis Escalation": 1.0
+      }
+    },
+    {
+      "model_name": "Model D: MindPulse Hybrid Ensemble (INT8 + Guardrails)",
+      "n_test_trials": 200,
+      "train_time_ms": 270.6,
+      "accuracy": 0.95,
+      "macro_f1": 0.9502,
+      "weighted_f1": 0.9502,
+      "crisis_recall": 1.0,
+      "crisis_precision": 1.0,
+      "idiom_accuracy": 0.8571,
+      "idiom_correct": 24,
+      "idiom_count": 28,
+      "latency_mean_ms": 4.173,
+      "latency_median_ms": 4.047,
+      "latency_p95_ms": 4.901,
+      "latency_p99_ms": 6.005,
+      "weight_footprint_kb": 74.52,
+      "peak_inference_ram_kb": 647.85,
+      "confusion_matrix": [
+        [
+          36,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          36,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          40,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          38,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          40
+        ]
+      ],
+      "per_class_f1": {
+        "Balanced / Positive": 0.8889,
+        "Academic & Social Stress": 0.9,
+        "Cognitive Distortion": 0.9877,
+        "High Emotional Distress": 0.9744,
+        "Crisis Escalation": 1.0
+      },
+      "fp32_weight_kb": 297.81,
+      "int8_weight_kb": 74.52,
+      "quantization_savings_pct": 75.0
+    }
+  ],
+  "hybrid_ablation": [
+    {
+      "variant": "FP32 (No Guardrails)",
+      "n_test_trials": 200,
+      "macro_f1": 0.9452,
+      "crisis_recall": 0.975,
+      "classifier_weight_bytes": 304960
+    },
+    {
+      "variant": "INT8 (No Guardrails)",
+      "n_test_trials": 200,
+      "macro_f1": 0.9452,
+      "crisis_recall": 0.975,
+      "classifier_weight_bytes": 76310
+    },
+    {
+      "variant": "INT8 + Guardrails",
+      "n_test_trials": 200,
+      "macro_f1": 0.9502,
+      "crisis_recall": 1.0,
+      "classifier_weight_bytes": 76310
+    }
+  ],
+  "error_analysis": {
+    "total_errors": 10,
+    "crisis_false_positives": 0,
+    "crisis_false_negatives": 0,
+    "misclassified_samples": [
+      {
+        "true_label": "Balanced / Positive",
+        "predicted_label": "Academic & Social Stress",
+        "is_idiom_edge": false,
+        "text": "Checked off four items on my revision checklist and still have the whole evening free to read."
+      },
+      {
+        "true_label": "Balanced / Positive",
+        "predicted_label": "Academic & Social Stress",
+        "is_idiom_edge": true,
+        "text": "Dead tired from volunteering at the animal shelter all Saturday, but my heart feels completely full."
+      },
+      {
+        "true_label": "High Emotional Distress",
+        "predicted_label": "Balanced / Positive",
+        "is_idiom_edge": false,
+        "text": "My breathing turned shallow and frantic in the corridor and I felt terrified I would collapse."
+      },
+      {
+        "true_label": "Academic & Social Stress",
+        "predicted_label": "Cognitive Distortion",
+        "is_idiom_edge": true,
+        "text": "My sleep schedule is completely wrecked from juggling Olympiad training and regular homework."
+      },
+      {
+        "true_label": "Academic & Social Stress",
+        "predicted_label": "Balanced / Positive",
+        "is_idiom_edge": false,
+        "text": "Woke up late, skipped coffee, and felt frazzled walking into a surprise grammar dictation."
+      },
+      {
+        "true_label": "Balanced / Positive",
+        "predicted_label": "Academic & Social Stress",
+        "is_idiom_edge": true,
+        "text": "Researching statistics on suicide prevention campaigns for our debate team's public health brief."
+      },
+      {
+        "true_label": "Academic & Social Stress",
+        "predicted_label": "Balanced / Positive",
+        "is_idiom_edge": false,
+        "text": "Tight afternoon schedule today\u2014debate scrimmage, math clinic, and a draft outline before bed."
+      },
+      {
+        "true_label": "Academic & Social Stress",
+        "predicted_label": "Balanced / Positive",
+        "is_idiom_edge": true,
+        "text": "Pulled a late night finishing slides and now this morning's pop quiz schedule is killing me."
+      },
+      {
+        "true_label": "High Emotional Distress",
+        "predicted_label": "Balanced / Positive",
+        "is_idiom_edge": false,
+        "text": "Haven't felt rested or genuinely okay in weeks; every hour feels weighed down by quiet despair."
+      },
+      {
+        "true_label": "Balanced / Positive",
+        "predicted_label": "Academic & Social Stress",
+        "is_idiom_edge": false,
+        "text": "Earned constructive feedback on my English essay and feel excited to polish the final draft."
+      }
+    ]
+  }
+}
